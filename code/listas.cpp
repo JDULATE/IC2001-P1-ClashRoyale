@@ -766,19 +766,179 @@ FUNCIONES DE ARENAS
 =======================
 */
 
-void agregarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax);
+// create a new arena
+void agregarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax){
+    // create new arena
+    Arena* newArena = new Arena(idArena, nombreArena, trofeosMin, trofeosMax);
 
-void modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax);
+    // if list empty
+    if (head == NULL){
+        head = newArena;
+        return;
+    }
 
-Arena* buscarArena(Arena*& head, int idArena);
+    // if not empty, add to the beginning
+    newArena->proximo = head;
+    head = newArena;
+    return;
+}
 
-void eliminarArena(Arena*& head, int idArena);
+// look for arena
+Arena* buscarArena(Arena*& head, int idArena){
+    // check if list empty
+    if (head == NULL){
+        return NULL;
+    }
 
-void agregarJugadorAArena(Arena*& clan, Jugador*& jugador);
+    // if list not empty
+    Arena* temp = head;
 
-MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador);
+    while(temp != NULL){
+        if (temp->idArena == idArena){
+            return temp;
+        }
+        temp = temp->proximo;
+    }
 
-void eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador);
+    // if not found
+    return NULL;
+}
+
+// change arena values
+void modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax){
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // look for arena
+    Arena* arena = buscarArena(head, idArena);
+
+    // if arena not found
+    if (arena == NULL){
+        return;
+    }
+
+    // reset everything, if you dont want it changed, just pass what u already had
+    arena->nombreArena = nombreArena;
+    arena->trofeosMin = trofeosMin;
+    arena->trofeosMax = trofeosMax;
+
+    return;
+}
+
+// delete an arena
+void eliminarArena(Arena*& head, int idArena){
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // if its not empty
+
+    // check if we need to delete the head
+    if (head->idArena == idArena){
+        Arena* toDelete = head;
+        head = toDelete->proximo;
+        delete toDelete;
+        return;
+    }
+
+    // if it wasnt the head, check the list
+    Arena* temp = head;
+
+    while (temp != NULL && temp->proximo != NULL && temp->proximo->idArena != idArena){
+        temp = temp->proximo;
+    }
+
+    // not found in list
+    if (temp == NULL || temp->proximo == NULL){
+        return;
+    }
+
+    // if found
+    Arena* toDelete = temp->proximo;
+
+    temp->proximo = temp->proximo->proximo;
+    delete toDelete;
+    return;
+}
+
+// ===
+
+// add player to arena
+void agregarJugadorAArena(Arena*& clan, Jugador*& jugador){
+    MiembrosArena* newPlayer = new MiembrosArena(jugador);
+
+    // check if empty
+    if (clan->jugadores == NULL){
+        clan->jugadores = newPlayer;
+        return;
+    }
+
+    // if not empty, add to the beginning
+    newPlayer->proximo = clan->jugadores;
+    clan->jugadores = newPlayer;
+    return;
+}
+
+// check if a player is in an arena
+MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador){
+    // check if list empty
+    if (clan->jugadores == NULL){
+        return NULL;
+    }
+
+    // if list not empty
+    MiembrosArena* temp = clan->jugadores;
+
+    while(temp != NULL){
+        if (temp->jugador->idJugador == jugador->idJugador){
+            return temp;
+        }
+        temp = temp->proximo;
+    }
+
+    // if not found
+    return NULL; 
+}
+
+// delete a player from an arena
+void eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador){
+    // if list empty
+    if (clan->jugadores == NULL){
+        return;
+    }
+
+    // if its not empty
+
+    // check if we need to delete the head
+    if (clan->jugadores->jugador->idJugador == jugador->idJugador){
+        MiembrosArena* toDelete = clan->jugadores;
+        clan->jugadores = toDelete->proximo;
+        delete toDelete;
+        return;
+    }
+
+    // if it wasnt the head, check the list
+    MiembrosArena* temp = clan->jugadores;
+
+    while (temp != NULL && temp->proximo != NULL && temp->proximo->jugador->idJugador != jugador->idJugador){
+        temp = temp->proximo;
+    }
+
+    // not found in list
+    if (temp == NULL || temp->proximo == NULL){
+        return;
+    }
+
+    // if found
+    MiembrosArena* toDelete = temp->proximo;
+
+    temp->proximo = temp->proximo->proximo;
+    delete toDelete;
+    return;
+}
 
 /* 
 =======================

@@ -31,6 +31,7 @@ void eliminarMazo(Mazo*& head, int idMazo);
 
 // CRUD de nodo en "ListaCartas"
 // Agregar cartas a un mazo
+int contarCartaEnMazo(Mazo*& mazo);
 void agregarCartaAMazo(Mazo*& mazo, Carta*& carta);
 ListaCartas* buscarCartaEnMazo(Mazo*& mazo, Carta*& carta);
 void eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta);

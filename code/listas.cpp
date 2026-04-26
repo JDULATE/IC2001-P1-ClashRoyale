@@ -237,13 +237,35 @@ void eliminarMazo(Mazo*& head, int idMazo){
     return;
 }
 
+// ===
 
+// count cartas in a mazo to make sure we dont go over 8
+int contarCartaEnMazo(Mazo*& mazo){
+    // if empty, we have none
+    if (mazo == NULL){
+        return 0;
+    }
+
+    // init counter and sum 1 for every iteration
+    int counter = 0;
+
+    ListaCartas* temp = mazo->listaCartas;
+
+    while (temp != NULL){
+        counter += 1;
+        temp = temp->proximo;
+    }
+
+    return counter;
+}
 
 void agregarCartaAMazo(Mazo*& mazo, Carta*& carta);
 
 ListaCartas* buscarCartaEnMazo(Mazo*& mazo, Carta*& carta);
 
 void eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta);
+
+// ===
 
 void agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo);
 

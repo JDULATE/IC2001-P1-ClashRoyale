@@ -11,10 +11,10 @@ FUNCIONES DE CARTAS
 
 // CRUD de nodo en lista "Cartas"
 // Crear cartas
-void agregarCarta(int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
-Carta* buscarCarta(int idCarta);
-void modificarCarta(int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
-void eliminarCarta(int id);
+void agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
+Carta* buscarCarta(Carta*& head, int idCarta);
+void modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
+void eliminarCarta(Carta*& head, int id);
 
 /* 
 =======================
@@ -24,10 +24,10 @@ FUNCIONES DE MAZOS
 
 // CRUD de nodo en "Mazo"
 // Crear mazos
-void crearMazo(int idMazo, string nombreMazo, string tipoMazo, int idJugador);
-Mazo* buscarMazo(int idMazo);
-void modificarMazo(int idMazo, string nombreMazo, string tipoMazo, int idJugador);
-void eliminarMazo(int idMazo);
+void crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
+Mazo* buscarMazo(Mazo*& head, int idMazo);
+void modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
+void eliminarMazo(Mazo*& head, int idMazo);
 
 // CRUD de nodo en "ListaCartas"
 // Agregar cartas a un mazo
@@ -49,10 +49,10 @@ FUNCIONES DE JUGADORES
 
 // CRUD de nodo en "Jugador"
 // Crear jugadores
-void agregarJugador(int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
-Jugador* buscarJugador(int idJugador);
-void modificarJugador(int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
-void eliminarJugador(int idJugador);
+void agregarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
+Jugador* buscarJugador(Jugador*& head, int idJugador);
+void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
+void eliminarJugador(Jugador*& head, int idJugador);
 
 /* 
 =======================
@@ -62,10 +62,10 @@ FUNCIONES DE CLANES
 
 // CRUD de nodo en "Clan"
 // Crear clanes
-void crearClan(int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
-void modificarClan(int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
-Clan* buscarClan(int idClan);
-void eliminarClan(int idClan);
+void crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
+void modificarClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
+Clan* buscarClan(Clan*& head, int idClan);
+void eliminarClan(Clan*& head, int idClan);
 
 // CRUD de nodo en ListaJugadores
 // Aregar jugadores a un clan
@@ -81,10 +81,10 @@ FUNCIONES DE ARENAS
 
 // CRUD de nodo en Arena
 // Crear arenas
-void agregarArena(int idArena, string nombreArena, int trofeosMin, int trofeosMax);
-void modificarArena(int idArena, string nombreArena, int trofeosMin, int trofeosMax);
-Arena* buscarArena(int idArena);
-void eliminarArena(int idArena);
+void agregarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax);
+void modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax);
+Arena* buscarArena(Arena*& head, int idArena);
+void eliminarArena(Arena*& head, int idArena);
 
 // CRUD de nodo en MiembrosArena
 // Agregar jugadores a arenas
@@ -98,9 +98,9 @@ FUNCIONES DE BATALLA
 =======================
 */
 
-void agregarBatalla(int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
-void modificarBatalla(int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
-Batalla* buscarBatalla(int idBatalla);
-void eliminarBatalla(int idBatalla);
+void agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
+void modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
+Batalla* buscarBatalla(Batalla*& head, int idBatalla);
+void eliminarBatalla(Batalla*& head, int idBatalla);
 
 #endif

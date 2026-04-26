@@ -24,10 +24,10 @@ FUNCIONES DE MAZOS
 
 // CRUD de nodo en "Mazo"
 // Crear mazos
-void crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
+bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
 Mazo* buscarMazo(Mazo*& head, int idMazo);
-void modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
-void eliminarMazo(Mazo*& head, int idMazo);
+bool modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
+bool eliminarMazo(Mazo*& head, int idMazo);
 
 // CRUD de nodo en "ListaCartas"
 // Agregar cartas a un mazo

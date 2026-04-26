@@ -13,6 +13,11 @@ FUNCIONES DE CARTAS
 /// @return Puntero a la carta encontrada o NULL si no se encuentra
 Carta* buscarCarta(Carta*& head, int idCarta){
 
+    // Verificar que ID sea valido
+    if (idCarta < 0){
+        return NULL;
+    }
+
     // check if list empty
     if (head == NULL){
         return NULL;
@@ -47,18 +52,13 @@ Carta* buscarCarta(Carta*& head, int idCarta){
 /// @return true si se agrega correctamente, false si hay un error
 bool agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase){
     
-    // Verificar que ID sea valido
-    if (idCarta < 0){
+    // Check if data is valid
+    if (idCarta < 0 || nombre == "" || rareza == "" || tipo == "" || costoElixir <= 0 || dannoBase <= 0 || vidaBase <= 0){
         return false;
     }
 
     // Verificar si ID es unico
     if (buscarCarta(head, idCarta) != NULL){
-        return false;
-    }
-
-    // Check if data is valid
-    if (nombre == "" || rareza == "" || tipo == "" || costoElixir <= 0 || dannoBase <= 0 || vidaBase <= 0){
         return false;
     }
 
@@ -89,6 +89,11 @@ bool agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, strin
 /// @return true si se modifica correctamente, false si hay un error
 bool modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase){
 
+    // Check if data is valid
+    if (idCarta < 0 || nombre == "" || rareza == "" || tipo == "" || costoElixir <= 0 || dannoBase <= 0 || vidaBase <= 0){
+        return false;
+    }
+
     // if list empty
     if (head == NULL){
         return false;
@@ -118,6 +123,11 @@ bool modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, str
 /// @param idCarta ID de la carta a eliminar
 /// @return true si se elimina correctamente, false si hay un error
 bool eliminarCarta(Carta*& head, int idCarta){
+
+    // check if ID is valid
+    if (idCarta < 0){
+        return false;
+    }
 
     // if list empty
     if (head == NULL){
@@ -159,41 +169,16 @@ FUNCIONES DE MAZOS
 =======================
 */
 
-/// @brief Crea un nuevo mazo y lo agrega a la lista
-/// @param head Puntero al inicio de la lista
-/// @param idMazo ID del nuevo mazo
-/// @param nombreMazo Nombre del mazo
-/// @param tipoMazo Tipo del mazo
-/// @param idJugador ID del jugador propietario
-// agregar un nuevo mazo, al final
-void crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
-    
-    // create new mazo
-    Mazo* nuevoMazo = new Mazo(idMazo, nombreMazo, tipoMazo, idJugador);
-
-    // if list was empty
-    if (head == NULL){
-        head = nuevoMazo;
-        return;
-    }
-
-    // if not empty, start going through
-    Mazo* temp = head;
-
-    while (temp->proximo != NULL){
-        temp = temp->proximo;
-    }
-
-    temp->proximo = nuevoMazo;
-    return;
-}
-
 /// @brief Busca un mazo por su ID
 /// @param head Puntero al inicio de la lista
 /// @param idMazo ID del mazo a buscar
 /// @return Puntero al mazo encontrado o NULL si no existe
-// search through, if found, return it
 Mazo* buscarMazo(Mazo*& head, int idMazo){
+
+    // Check if ID is valid
+    if (idMazo < 0){
+        return NULL;
+    }
 
     // check if list empty
     if (head == NULL){
@@ -214,18 +199,62 @@ Mazo* buscarMazo(Mazo*& head, int idMazo){
     return NULL;
 }
 
-/// @brief Modifica los valores de un mazo
+/// @brief Crea un nuevo mazo y lo agrega a la lista
+/// @param head Puntero al inicio de la lista
+/// @param idMazo ID del nuevo mazo
+/// @param nombreMazo Nombre del mazo
+/// @param tipoMazo Tipo del mazo
+/// @param idJugador ID del jugador propietario
+/// @return true si se crea correctamente, false si hay un error
+bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
+    
+    // check if data is valid
+    if (idMazo < 0 || nombreMazo == "" || tipoMazo == "" || idJugador < 0){
+        return false;
+    }
+
+    // check if ID is unique
+    if (buscarMazo(head, idMazo) != NULL){
+        return false;
+    }
+
+    // create new mazo
+    Mazo* nuevoMazo = new Mazo(idMazo, nombreMazo, tipoMazo, idJugador);
+
+    // if list was empty
+    if (head == NULL){
+        head = nuevoMazo;
+        return true;
+    }
+
+    // if not empty, start going through
+    Mazo* temp = head;
+
+    while (temp->proximo != NULL){
+        temp = temp->proximo;
+    }
+
+    temp->proximo = nuevoMazo;
+    return true;
+}
+
+/// @brief Modifica los valores de un mazo, if you dont want to change a value, just pass the same value again
 /// @param head Puntero al inicio de la lista
 /// @param idMazo ID del mazo a modificar
 /// @param nombreMazo Nuevo nombre del mazo
 /// @param tipoMazo Nuevo tipo del mazo
 /// @param idJugador Nuevo ID del propietario
-// change name, type or owner of a mazo
-void modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
+/// @return true si se modifica correctamente, false si hay un error
+bool modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
     
+    // check if data is valid
+    if (idMazo < 0 || nombreMazo == "" || tipoMazo == "" || idJugador < 0){
+        return false;
+    }
+
     // if list empty
     if (head == NULL){
-        return;
+        return false;
     }
 
     // look for mazo
@@ -233,7 +262,7 @@ void modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, 
 
     // if carta not found
     if (mazo == NULL){
-        return;
+        return false;
     }
 
     // reset everything, if you dont want it changed, just pass what u already had
@@ -241,19 +270,25 @@ void modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, 
     mazo->nombreMazo = nombreMazo;
     mazo->tipoMazo = tipoMazo;
 
-    return;
+    return true;
 }
 
 /// @brief Elimina un mazo si no tiene cartas
 /// @param head Puntero al inicio de la lista
 /// @param idMazo ID del mazo a eliminar
-// delete mazo, WILL NOT DELETE IF LISTACARTAS IS NOT EMPTY
-void eliminarMazo(Mazo*& head, int idMazo){
+/// @return true si se elimina correctamente, false si hay un error (mazo no existe o tiene cartas)
+bool eliminarMazo(Mazo*& head, int idMazo){
+
+    // check if ID is valid
+    if (idMazo < 0){
+        return false;
+    }
 
     // if list empty
     if (head == NULL){
-        return;
+        return false;
     }
+ 
 
     // if its not empty
 
@@ -262,12 +297,12 @@ void eliminarMazo(Mazo*& head, int idMazo){
         Mazo* toDelete = head;
 
         if (toDelete->listaCartas != NULL){
-            return;
+            return false;
         }
 
         head = toDelete->proximo;
         delete toDelete;
-        return;
+        return true;
     }
 
     // if it wasnt the head, check the list
@@ -279,19 +314,19 @@ void eliminarMazo(Mazo*& head, int idMazo){
 
     // not found in list
     if (temp == NULL || temp->proximo == NULL){
-        return;
+        return false;
     }
 
     // if found
     Mazo* toDelete = temp->proximo;
 
     if (toDelete->listaCartas != NULL){
-        return;
+        return false;
     }
 
     temp->proximo = temp->proximo->proximo;
     delete toDelete;
-    return;
+    return true;
 }
 
 // ===

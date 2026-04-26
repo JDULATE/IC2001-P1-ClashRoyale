@@ -50,10 +50,10 @@ FUNCIONES DE JUGADORES
 
 // CRUD de nodo en "Jugador"
 // Crear jugadores
-void agregarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
+void agregarJugador(Jugador*& head, Jugador*& tail,  int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
 Jugador* buscarJugador(Jugador*& head, int idJugador);
 void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
-void eliminarJugador(Jugador*& head, int idJugador);
+void eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador);
 
 /* 
 =======================

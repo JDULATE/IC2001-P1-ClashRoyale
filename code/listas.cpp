@@ -339,11 +339,80 @@ void eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
 
 // ===
 
-void agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo);
+// add mazo to a player
+void agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
 
-MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo);
+    MazosJugador* nuevoMazo = new MazosJugador(mazo);
 
-void eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo);
+    if (jugador->mazos == NULL){
+        jugador->mazos = nuevoMazo;
+        return;
+    }
+
+    nuevoMazo->proximo = jugador->mazos;
+    jugador->mazos = nuevoMazo;
+    return;
+}
+
+// for a player, check if they have a certain mazo
+MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo){
+    
+    // check if list empty
+    if (jugador->mazos == NULL){
+        return NULL;
+    }
+
+    // if list not empty
+    MazosJugador* temp = jugador->mazos;
+
+    while(temp != NULL){
+        if (temp->mazos->idMazo = mazo->idMazo){
+            return temp;
+        }
+        temp = temp->proximo;
+    }
+
+    // if not found
+    return NULL; 
+}
+
+// delete mazo from player
+void eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
+
+    // if list empty
+    if (jugador->mazos == NULL){
+        return;
+    }
+
+    // if its not empty
+
+    // check if we need to delete the head
+    if (jugador->mazos->mazos->idMazo == mazo->idMazo){
+        MazosJugador* toDelete = jugador->mazos;
+        jugador->mazos = toDelete->proximo;
+        delete toDelete;
+        return;
+    }
+
+    // if it wasnt the head, check the list
+    MazosJugador* temp = jugador->mazos;
+
+    while (temp != NULL && temp->proximo != NULL && temp->proximo->mazos->idMazo != mazo->idMazo){
+        temp = temp->proximo;
+    }
+
+    // not found in list
+    if (temp == NULL || temp->proximo == NULL){
+        return;
+    }
+
+    // if found
+    MazosJugador* toDelete = temp->proximo;
+
+    temp->proximo = temp->proximo->proximo;
+    delete toDelete;
+    return;
+}
 
 /* 
 =======================
@@ -351,13 +420,143 @@ FUNCIONES DE JUGADORES
 =======================
 */
 
-void agregarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
+// add jugador, doblemente enlazada y ordernada por nombre
+void agregarJugador(Jugador*& head, Jugador*& tail, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
+    // create new player
+    Jugador* newPlayer = new Jugador(idJugador, nombreUsuario, nivelRey, trofeos, idArena, idClan);
 
-Jugador* buscarJugador(Jugador*& head, int idJugador);
+    // if empty
+    if (head == NULL){
+        head = newPlayer;
+        tail = newPlayer;
+        return;
+    }
 
-void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
+    // if not empty
 
-void eliminarJugador(Jugador*& head, int idJugador);
+    // check if we have to insert at the head
+    if (nombreUsuario < head->nombreUsuario){
+        newPlayer->proximo = head;
+        head->anterior = newPlayer;
+        head = newPlayer;
+        return;
+    }
+
+    // if not, find the spot
+    Jugador* temp = head;
+
+    while (temp->proximo != NULL && nombreUsuario > temp->proximo->nombreUsuario){
+        temp = temp->proximo;
+    }
+
+    // insert at the end or in the middle
+    newPlayer->proximo = temp->proximo;
+    newPlayer->anterior = temp;
+
+    if (temp->proximo != NULL){
+        temp->proximo->anterior = newPlayer;
+    } else {
+        tail = newPlayer;
+    }
+
+    temp->proximo = newPlayer;
+    return;
+}
+
+Jugador* buscarJugador(Jugador*& head, int idJugador){
+    // check if list empty
+    if (head == NULL){
+        return NULL;
+    }
+
+    // if list not empty
+    Jugador* temp = head;
+
+    while(temp != NULL){
+        if (temp->idJugador = idJugador){
+            return temp;
+        }
+        temp = temp->proximo;
+    }
+
+    // if not found
+    return NULL;
+}
+
+void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
+    
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // look for Jugador
+    Jugador* jugador = buscarJugador(head, idJugador);
+
+    // if carta not found
+    if (jugador == NULL){
+        return;
+    }
+
+    // reset everything, if you dont want it changed, just pass what u already had
+    jugador->nombreUsuario = nombreUsuario;
+    jugador->nivelRey = nivelRey;
+    jugador->trofeos = trofeos;
+    jugador->idArena = idArena;
+    jugador->idClan = idClan;
+
+    return;
+}
+
+void eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador){
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // if its not empty
+
+    // check if we need to delete the head
+    if (head->idJugador == idJugador){
+        Jugador* toDelete = head;
+        head = toDelete->proximo;
+
+        if (head != NULL){
+            head->anterior = NULL;
+        } else {
+            tail = NULL;
+        }
+
+        delete toDelete;
+        return;
+    }
+
+    // if it wasnt the head, check the list
+    Jugador* temp = head;
+
+    while (temp != NULL && temp->proximo != NULL && temp->proximo->idJugador != idJugador){
+        temp = temp->proximo;
+    }
+
+    // not found in list
+    if (temp == NULL || temp->proximo == NULL){
+        return;
+    }
+
+    // if found
+    Jugador* toDelete = temp->proximo;
+
+    temp->proximo = temp->proximo->proximo;
+
+    if (temp->proximo != NULL){
+        temp->proximo->anterior = temp;
+    } else {
+        tail = temp;
+    }
+
+    delete toDelete;
+    return;
+}
 
 /* 
 =======================

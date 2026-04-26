@@ -7,13 +7,111 @@ FUNCIONES DE CARTAS
 =======================
 */
 
-void agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
+// insertar nodo de carta al principio
+void agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase){
+    
+    // create new node
+    Carta* nuevaCarta = new Carta(idCarta, nombre, rareza, tipo, costoElixir, dannoBase, vidaBase);
 
-Carta* buscarCarta(Carta*& head, int idCarta);
+    // if list is empty, set head to new node
+    if (head == NULL){
+        head = nuevaCarta;
+        return;
+    }
+    
+    // if list not empty
+    nuevaCarta->proximo = head;
+    head = nuevaCarta;
+    return;
+}
 
-void modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
+// busca carta por ID en la lista, si lo encuentra, retorna puntero a ella
+Carta* buscarCarta(Carta*& head, int idCarta){
 
-void eliminarCarta(Carta*& head, int id);
+    // check if list emppty
+    if (head == NULL){
+        return NULL;
+    }
+
+    // if list not empty
+    Carta* temp = head;
+
+    while(temp != NULL && temp->proximo != NULL && temp->proximo->idCarta != idCarta){
+        temp = temp->proximo;
+    }
+
+    // Also need to check if we found it or reached the end
+    if (temp == NULL || temp->proximo == NULL){
+        return;
+    }
+
+    // if it went through everything and didnt find it, its not there
+    return NULL;
+}
+
+// alter the values of a carta, idCarta will stay the same, idea is to pass anything you dont want changed again
+void modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase){
+
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // look for carta
+    Carta* carta = buscarCarta(head, idCarta);
+
+    // if carta not found
+    if (carta == NULL){
+        return;
+    }
+
+    // reset everything, if you dont want it changed, just pass what u already had
+    carta->nombre = nombre;
+    carta->rareza = rareza;
+    carta->tipo = tipo;
+    carta->costoElixir = costoElixir;
+    carta->dannoBase = dannoBase;
+    carta->vidaBase = vidaBase;
+
+    return;
+}
+
+// delete a carta from the list
+void eliminarCarta(Carta*& head, int idCarta){
+
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // if its not empty
+
+    // check if we need to delete the head
+    if (head->idCarta == idCarta){
+        Carta* toDelete = head;
+        head = toDelete->proximo;
+        delete toDelete;
+        return;
+    }
+
+    // if it wasnt the head, check the list
+    Carta* temp = head;
+
+    while (temp != NULL && temp->proximo != NULL && temp->proximo->idCarta != idCarta){
+        temp = temp->proximo;
+    }
+
+    // not found in list
+    if (temp == NULL || temp->proximo == NULL){
+        return;
+    }
+
+    // if found
+    Carta* toDelete = temp->proximo;
+    temp->proximo = temp->proximo->proximo;
+    delete toDelete;
+    return;
+}
 
 /* 
 =======================

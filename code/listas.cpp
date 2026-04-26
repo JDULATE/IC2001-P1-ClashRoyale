@@ -28,7 +28,7 @@ void agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, strin
 // busca carta por ID en la lista, si lo encuentra, retorna puntero a ella
 Carta* buscarCarta(Carta*& head, int idCarta){
 
-    // check if list emppty
+    // check if list empty
     if (head == NULL){
         return NULL;
     }
@@ -36,16 +36,14 @@ Carta* buscarCarta(Carta*& head, int idCarta){
     // if list not empty
     Carta* temp = head;
 
-    while(temp != NULL && temp->proximo != NULL && temp->proximo->idCarta != idCarta){
+    while(temp != NULL){
+        if (temp->idCarta == idCarta){
+            return temp;  // Return the found node
+        }
         temp = temp->proximo;
     }
 
-    // Also need to check if we found it or reached the end
-    if (temp == NULL || temp->proximo == NULL){
-        return;
-    }
-
-    // if it went through everything and didnt find it, its not there
+    // if not found
     return NULL;
 }
 
@@ -145,7 +143,7 @@ void crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int 
 // search through, if found, return it
 Mazo* buscarMazo(Mazo*& head, int idMazo){
 
-    // check if list emppty
+    // check if list empty
     if (head == NULL){
         return NULL;
     }
@@ -153,16 +151,14 @@ Mazo* buscarMazo(Mazo*& head, int idMazo){
     // if list not empty
     Mazo* temp = head;
 
-    while(temp != NULL && temp->proximo != NULL && temp->proximo->idMazo != idMazo){
+    while(temp != NULL){
+        if (temp->idMazo == idMazo){
+            return temp;
+        }
         temp = temp->proximo;
     }
 
-    // Also need to check if we found it or reached the end
-    if (temp == NULL || temp->proximo == NULL){
-        return;
-    }
-
-    // if it went through everything and didnt find it, its not there
+    // if not found
     return NULL;
 }
 
@@ -242,7 +238,7 @@ void eliminarMazo(Mazo*& head, int idMazo){
 // count cartas in a mazo to make sure we dont go over 8
 int contarCartaEnMazo(Mazo*& mazo){
     // if empty, we have none
-    if (mazo == NULL){
+    if (mazo->listaCartas == NULL){
         return 0;
     }
 
@@ -259,11 +255,87 @@ int contarCartaEnMazo(Mazo*& mazo){
     return counter;
 }
 
-void agregarCartaAMazo(Mazo*& mazo, Carta*& carta);
+// add cards to a deck, as long as we dont have 8 or more
+void agregarCartaAMazo(Mazo*& mazo, Carta*& carta){
+    // create new node
+    ListaCartas* newCarta = new ListaCartas(carta);
 
-ListaCartas* buscarCartaEnMazo(Mazo*& mazo, Carta*& carta);
+    // if empty we can add without having to check how many there are
+    if (mazo->listaCartas == NULL){
+        mazo->listaCartas = newCarta;
+        return;
+    }
 
-void eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta);
+    // if not empty, check how many there are, if its equal to 8, get out
+    if (contarCartaEnMazo(mazo) >= 8){
+        return;
+    }
+
+    // if it passed the check we can go ahead and add it
+    newCarta->proximo = mazo->listaCartas;
+    mazo->listaCartas = newCarta;
+    return;
+}
+
+// look to see if we have a card in a deck
+ListaCartas* buscarCartaEnMazo(Mazo*& mazo, Carta*& carta){
+
+    // check if list empty
+    if (mazo->listaCartas == NULL){
+        return NULL;
+    }
+
+    // if list not empty
+    ListaCartas* temp = mazo->listaCartas;
+
+    while(temp != NULL){
+        if (temp->carta->idCarta == carta->idCarta){
+            return temp;
+        }
+        temp = temp->proximo;
+    }
+
+    // if not found
+    return NULL;
+}
+
+// delete a card from a deck but not the card itself
+void eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
+
+    // if list empty
+    if (mazo->listaCartas == NULL){
+        return;
+    }
+
+    // if its not empty
+
+    // check if we need to delete the head
+    if (mazo->listaCartas->carta->idCarta == carta->idCarta){
+        ListaCartas* toDelete = mazo->listaCartas;
+        mazo->listaCartas = toDelete->proximo;
+        delete toDelete;
+        return;
+    }
+
+    // if it wasnt the head, check the list
+    ListaCartas* temp = mazo->listaCartas;
+
+    while (temp != NULL && temp->proximo != NULL && temp->proximo->carta->idCarta != carta->idCarta){
+        temp = temp->proximo;
+    }
+
+    // not found in listss
+    if (temp == NULL || temp->proximo == NULL){
+        return;
+    }
+
+    // if found
+    ListaCartas* toDelete = temp->proximo;
+
+    temp->proximo = temp->proximo->proximo;
+    delete toDelete;
+    return;
+}
 
 // ===
 

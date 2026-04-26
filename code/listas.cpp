@@ -474,7 +474,7 @@ Jugador* buscarJugador(Jugador*& head, int idJugador){
     Jugador* temp = head;
 
     while(temp != NULL){
-        if (temp->idJugador = idJugador){
+        if (temp->idJugador == idJugador){
             return temp;
         }
         temp = temp->proximo;
@@ -511,6 +511,9 @@ void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int n
 }
 
 // delete a player
+// TODO: Check if jugador has mazos (head->mazos != NULL)
+// TODO: Check if jugador is in a clan (head->idClan != -1)
+// TODO: Check if jugador is in an arena (head->idArena != -1)
 void eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador){
     // if list empty
     if (head == NULL){
@@ -635,6 +638,7 @@ void modificarClan(Clan*& head, int idClan, string nombreClan, string region, in
 }
 
 // delete clan
+// TO DO: IF THERE ARE PLAYERS IN THE CLAN, DO NOT DELETE
 void eliminarClan(Clan*& head, int idClan){
     // if list empty
     if (head == NULL){
@@ -686,6 +690,7 @@ void eliminarClan(Clan*& head, int idClan){
 // ===
 
 //add player to a clan
+// TODO: Update player's clan reference (jugador->idClan = clan->idClan)
 void agregarJugadorAClan(Clan*& clan, Jugador*& jugador){
 
     ListaJugadores* newPlayer = new ListaJugadores(jugador);
@@ -724,6 +729,7 @@ ListaJugadores* buscarJugadorEnClan(Clan*& clan, Jugador*& jugador){
 }
 
 // delete player from a clan
+// TODO: Reset player's clan reference (jugador->idClan = -1)
 void eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador){
     // if list empty
     if (clan->jugadores == NULL){
@@ -828,6 +834,7 @@ void modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMi
 }
 
 // delete an arena
+// TO DO: IF THERE ARE PLAYERS IN THE ARENA, DO NOT DELETE 
 void eliminarArena(Arena*& head, int idArena){
     // if list empty
     if (head == NULL){
@@ -867,6 +874,7 @@ void eliminarArena(Arena*& head, int idArena){
 // ===
 
 // add player to arena
+// TODO: Update player's arena reference (jugador->idArena = clan->idArena)
 void agregarJugadorAArena(Arena*& clan, Jugador*& jugador){
     MiembrosArena* newPlayer = new MiembrosArena(jugador);
 
@@ -904,6 +912,7 @@ MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador){
 }
 
 // delete a player from an arena
+// TODO: Reset player's arena reference (jugador->idArena = -1)
 void eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador){
     // if list empty
     if (clan->jugadores == NULL){

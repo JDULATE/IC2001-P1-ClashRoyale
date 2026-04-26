@@ -119,13 +119,125 @@ FUNCIONES DE MAZOS
 =======================
 */
 
-void crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
+// agregar un nuevo mazo, al final
+void crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
+    
+    // create new mazo
+    Mazo* nuevoMazo = new Mazo(idMazo, nombreMazo, tipoMazo, idJugador);
 
-Mazo* buscarMazo(Mazo*& head, int idMazo);
+    // if list was empty
+    if (head == NULL){
+        head = nuevoMazo;
+        return;
+    }
 
-void modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
+    // if not empty, start going through
+    Mazo* temp = head;
 
-void eliminarMazo(Mazo*& head, int idMazo);
+    while (temp->proximo != NULL){
+        temp = temp->proximo;
+    }
+
+    temp->proximo = nuevoMazo;
+    return;
+}
+
+// search through, if found, return it
+Mazo* buscarMazo(Mazo*& head, int idMazo){
+
+    // check if list emppty
+    if (head == NULL){
+        return NULL;
+    }
+
+    // if list not empty
+    Mazo* temp = head;
+
+    while(temp != NULL && temp->proximo != NULL && temp->proximo->idMazo != idMazo){
+        temp = temp->proximo;
+    }
+
+    // Also need to check if we found it or reached the end
+    if (temp == NULL || temp->proximo == NULL){
+        return;
+    }
+
+    // if it went through everything and didnt find it, its not there
+    return NULL;
+}
+
+// change name, type or owner of a mazo
+void modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
+    
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // look for mazo
+    Mazo* mazo = buscarMazo(head, idMazo);
+
+    // if carta not found
+    if (mazo == NULL){
+        return;
+    }
+
+    // reset everything, if you dont want it changed, just pass what u already had
+    mazo->idJugador = idJugador;
+    mazo->nombreMazo = nombreMazo;
+    mazo->tipoMazo = tipoMazo;
+
+    return;
+}
+
+// delete mazo, WILL NOT DELETE IF LISTACARTAS IS NOT EMPTY
+void eliminarMazo(Mazo*& head, int idMazo){
+
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // if its not empty
+
+    // check if we need to delete the head
+    if (head->idMazo == idMazo){
+        Mazo* toDelete = head;
+
+        if (toDelete->listaCartas != NULL){
+            return;
+        }
+
+        head = toDelete->proximo;
+        delete toDelete;
+        return;
+    }
+
+    // if it wasnt the head, check the list
+    Mazo* temp = head;
+
+    while (temp != NULL && temp->proximo != NULL && temp->proximo->idMazo != idMazo){
+        temp = temp->proximo;
+    }
+
+    // not found in list
+    if (temp == NULL || temp->proximo == NULL){
+        return;
+    }
+
+    // if found
+    Mazo* toDelete = temp->proximo;
+
+    if (toDelete->listaCartas != NULL){
+        return;
+    }
+
+    temp->proximo = temp->proximo->proximo;
+    delete toDelete;
+    return;
+}
+
+
 
 void agregarCartaAMazo(Mazo*& mazo, Carta*& carta);
 

@@ -463,6 +463,7 @@ void agregarJugador(Jugador*& head, Jugador*& tail, int idJugador, string nombre
     return;
 }
 
+// searches for a player
 Jugador* buscarJugador(Jugador*& head, int idJugador){
     // check if list empty
     if (head == NULL){
@@ -483,6 +484,7 @@ Jugador* buscarJugador(Jugador*& head, int idJugador){
     return NULL;
 }
 
+// modify a player, if you dont want to change a value, just pass the same value again
 void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
     
     // if list empty
@@ -508,6 +510,7 @@ void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int n
     return;
 }
 
+// delete a player
 void eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador){
     // if list empty
     if (head == NULL){
@@ -564,19 +567,198 @@ FUNCIONES DE CLANES
 =======================
 */
 
-void crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
+// crear nuevo clan y agregarlo al final
+void crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan){
+    
+    //create new clan
+    Clan* newClan = new Clan(idClan, nombreClan, region, cantidadMiembros, puntajeClan);
 
-void modificarClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
+    // if list empty
+    if (head == NULL){
+        head = newClan;
+        head->proximo = head;
+        return;
+    }
 
-Clan* buscarClan(Clan*& head, int idClan);
+    // if not empty
+    Clan* temp = head;
+    while (temp->proximo != head){
+        temp = temp->proximo;
+    }
 
-void eliminarClan(Clan*& head, int idClan);
+    temp->proximo = newClan;
+    newClan->proximo = head;
+    return;
+}
 
-void agregarJugadorAClan(Clan*& clan, Jugador*& jugador);
+// look for a clan
+Clan* buscarClan(Clan*& head, int idClan){
+    // check if list empty
+    if (head == NULL){
+        return NULL;
+    }
 
-ListaJugadores* buscarJugadorEnClan(Clan*& clan, Jugador*& jugador);
+    // if list not empty
+    Clan* temp = head;
 
-void eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador);
+    do {
+        if (temp->idClan == idClan){
+            return temp;
+        }
+        temp = temp->proximo;
+    } while(temp != head);
+
+    // if not found
+    return NULL;
+}
+
+// change something in a clan
+void modificarClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan){
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // look for clan
+    Clan* clan = buscarClan(head, idClan);
+
+    // if clan not found
+    if (clan == NULL){
+        return;
+    }
+
+    // reset everything, if you dont want it changed, just pass what u already had
+    clan->nombreClan = nombreClan;
+    clan->region = region;
+    clan->cantidadMiembros = cantidadMiembros;
+    clan->puntajeClan = puntajeClan;
+}
+
+// delete clan
+void eliminarClan(Clan*& head, int idClan){
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // if its not empty
+    // check if we need to delete the head
+    if (head->idClan == idClan){
+        Clan* toDelete = head;
+
+        // check if its the only node
+        if (head->proximo == head){
+            head = NULL;
+        } else {
+            Clan* temp = head;
+
+            while (temp->proximo != head){
+                temp = temp->proximo;
+            }
+
+            temp->proximo = head->proximo;
+            head = head->proximo;
+        }
+
+        delete toDelete;
+        return;
+    }
+
+    // if it wasnt the head, check the list
+    Clan* temp = head;
+
+    while (temp->proximo != head && temp->proximo->idClan != idClan){
+        temp = temp->proximo;
+    }
+
+    // not found in list
+    if (temp->proximo == head){
+        return;
+    }
+
+    // if found
+    Clan* toDelete = temp->proximo;
+    temp->proximo = temp->proximo->proximo;
+    delete toDelete;
+    return;
+}
+
+// ===
+
+//add player to a clan
+void agregarJugadorAClan(Clan*& clan, Jugador*& jugador){
+
+    ListaJugadores* newPlayer = new ListaJugadores(jugador);
+
+    // check if empty
+    if (clan->jugadores == NULL){
+        clan->jugadores = newPlayer;
+        return;
+    }
+
+    // if not empty, add to the beginning
+    newPlayer->proximo = clan->jugadores;
+    clan->jugadores = newPlayer;
+    return;
+}
+
+//check if a player is in a clan
+ListaJugadores* buscarJugadorEnClan(Clan*& clan, Jugador*& jugador){
+    // check if list empty
+    if (clan->jugadores == NULL){
+        return NULL;
+    }
+
+    // if list not empty
+    ListaJugadores* temp = clan->jugadores;
+
+    while(temp != NULL){
+        if (temp->jugador->idJugador == jugador->idJugador){
+            return temp;
+        }
+        temp = temp->proximo;
+    }
+
+    // if not found
+    return NULL; 
+}
+
+// delete player from a clan
+void eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador){
+    // if list empty
+    if (clan->jugadores == NULL){
+        return;
+    }
+
+    // if its not empty
+
+    // check if we need to delete the head
+    if (clan->jugadores->jugador->idJugador == jugador->idJugador){
+        ListaJugadores* toDelete = clan->jugadores;
+        clan->jugadores = toDelete->proximo;
+        delete toDelete;
+        return;
+    }
+
+    // if it wasnt the head, check the list
+    ListaJugadores* temp = clan->jugadores;
+
+    while (temp != NULL && temp->proximo != NULL && temp->proximo->jugador->idJugador != jugador->idJugador){
+        temp = temp->proximo;
+    }
+
+    // not found in list
+    if (temp == NULL || temp->proximo == NULL){
+        return;
+    }
+
+    // if found
+    ListaJugadores* toDelete = temp->proximo;
+
+    temp->proximo = temp->proximo->proximo;
+    delete toDelete;
+    return;
+}
 
 /* 
 =======================

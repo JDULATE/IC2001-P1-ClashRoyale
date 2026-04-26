@@ -11,10 +11,10 @@ FUNCIONES DE CARTAS
 
 // CRUD de nodo en lista "Cartas"
 // Crear cartas
-void agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
+bool agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
 Carta* buscarCarta(Carta*& head, int idCarta);
-void modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
-void eliminarCarta(Carta*& head, int id);
+bool modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
+bool eliminarCarta(Carta*& head, int id);
 
 /* 
 =======================

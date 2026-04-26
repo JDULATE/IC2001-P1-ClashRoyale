@@ -7,25 +7,10 @@ FUNCIONES DE CARTAS
 =======================
 */
 
-// insertar nodo de carta al principio
-void agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase){
-    
-    // create new node
-    Carta* nuevaCarta = new Carta(idCarta, nombre, rareza, tipo, costoElixir, dannoBase, vidaBase);
-
-    // if list is empty, set head to new node
-    if (head == NULL){
-        head = nuevaCarta;
-        return;
-    }
-    
-    // if list not empty
-    nuevaCarta->proximo = head;
-    head = nuevaCarta;
-    return;
-}
-
-// busca carta por ID en la lista, si lo encuentra, retorna puntero a ella
+/// @brief Busca una carta por su ID en la lista
+/// @param head Puntero al inicio de la lista
+/// @param idCarta ID de la carta a buscar
+/// @return Puntero a la carta encontrada o NULL si no se encuentra
 Carta* buscarCarta(Carta*& head, int idCarta){
 
     // check if list empty
@@ -47,12 +32,66 @@ Carta* buscarCarta(Carta*& head, int idCarta){
     return NULL;
 }
 
-// alter the values of a carta, idCarta will stay the same, idea is to pass anything you dont want changed again
-void modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase){
+/// @brief Agrega una nueva carta a la lista
+/// @param head Puntero al inicio de la lista
+/// @param idCarta ID de la carta a agregar
+/// @param nombre Nombre de la carta
+/// @param rareza Rareza de la carta
+/// @param tipo Tipo de la carta
+/// @param costoElixir Costo de elixir de la carta
+/// @param dannoBase Daño base de la carta
+/// @param vidaBase Vida base de la carta
+/// @param costoElixir Cantidad de elixir que cuesta la carta
+/// @param dannoBase Daño base de la carta
+/// @param vidaBase Vida base de la carta
+/// @return true si se agrega correctamente, false si hay un error
+bool agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase){
+    
+    // Verificar que ID sea valido
+    if (idCarta < 0){
+        return false;
+    }
+
+    // Verificar si ID es unico
+    if (buscarCarta(head, idCarta) != NULL){
+        return false;
+    }
+
+    // Check if data is valid
+    if (nombre == "" || rareza == "" || tipo == "" || costoElixir <= 0 || dannoBase <= 0 || vidaBase <= 0){
+        return false;
+    }
+
+    // create new node
+    Carta* nuevaCarta = new Carta(idCarta, nombre, rareza, tipo, costoElixir, dannoBase, vidaBase);
+
+    // if list is empty, set head to new node
+    if (head == NULL){
+        head = nuevaCarta;
+        return true;
+    }
+    
+    // if list not empty
+    nuevaCarta->proximo = head;
+    head = nuevaCarta;
+    return true;
+}
+
+/// @brief Cambia los valores de una carta
+/// @param head Puntero al inicio de la lista
+/// @param idCarta ID de la carta a modificar
+/// @param nombre Nuevo nombre de la carta
+/// @param rareza Nueva rareza de la carta
+/// @param tipo Nuevo tipo de la carta
+/// @param costoElixir Nuevo costo de elixir
+/// @param dannoBase Nuevo daño base
+/// @param vidaBase Nueva vida base
+/// @return true si se modifica correctamente, false si hay un error
+bool modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase){
 
     // if list empty
     if (head == NULL){
-        return;
+        return false;
     }
 
     // look for carta
@@ -60,7 +99,7 @@ void modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, str
 
     // if carta not found
     if (carta == NULL){
-        return;
+        return false;
     }
 
     // reset everything, if you dont want it changed, just pass what u already had
@@ -71,15 +110,18 @@ void modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, str
     carta->dannoBase = dannoBase;
     carta->vidaBase = vidaBase;
 
-    return;
+    return true;
 }
 
-// delete a carta from the list
-void eliminarCarta(Carta*& head, int idCarta){
+/// @brief Elimina una carta de la lista
+/// @param head Puntero al inicio de la lista
+/// @param idCarta ID de la carta a eliminar
+/// @return true si se elimina correctamente, false si hay un error
+bool eliminarCarta(Carta*& head, int idCarta){
 
     // if list empty
     if (head == NULL){
-        return;
+        return false;
     }
 
     // if its not empty
@@ -89,7 +131,7 @@ void eliminarCarta(Carta*& head, int idCarta){
         Carta* toDelete = head;
         head = toDelete->proximo;
         delete toDelete;
-        return;
+        return true;
     }
 
     // if it wasnt the head, check the list
@@ -101,14 +143,14 @@ void eliminarCarta(Carta*& head, int idCarta){
 
     // not found in list
     if (temp == NULL || temp->proximo == NULL){
-        return;
+        return false;
     }
 
     // if found
     Carta* toDelete = temp->proximo;
     temp->proximo = temp->proximo->proximo;
     delete toDelete;
-    return;
+    return true;
 }
 
 /* 
@@ -117,6 +159,12 @@ FUNCIONES DE MAZOS
 =======================
 */
 
+/// @brief Crea un nuevo mazo y lo agrega a la lista
+/// @param head Puntero al inicio de la lista
+/// @param idMazo ID del nuevo mazo
+/// @param nombreMazo Nombre del mazo
+/// @param tipoMazo Tipo del mazo
+/// @param idJugador ID del jugador propietario
 // agregar un nuevo mazo, al final
 void crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
     
@@ -140,6 +188,10 @@ void crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int 
     return;
 }
 
+/// @brief Busca un mazo por su ID
+/// @param head Puntero al inicio de la lista
+/// @param idMazo ID del mazo a buscar
+/// @return Puntero al mazo encontrado o NULL si no existe
 // search through, if found, return it
 Mazo* buscarMazo(Mazo*& head, int idMazo){
 
@@ -162,6 +214,12 @@ Mazo* buscarMazo(Mazo*& head, int idMazo){
     return NULL;
 }
 
+/// @brief Modifica los valores de un mazo
+/// @param head Puntero al inicio de la lista
+/// @param idMazo ID del mazo a modificar
+/// @param nombreMazo Nuevo nombre del mazo
+/// @param tipoMazo Nuevo tipo del mazo
+/// @param idJugador Nuevo ID del propietario
 // change name, type or owner of a mazo
 void modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
     
@@ -186,6 +244,9 @@ void modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, 
     return;
 }
 
+/// @brief Elimina un mazo si no tiene cartas
+/// @param head Puntero al inicio de la lista
+/// @param idMazo ID del mazo a eliminar
 // delete mazo, WILL NOT DELETE IF LISTACARTAS IS NOT EMPTY
 void eliminarMazo(Mazo*& head, int idMazo){
 
@@ -235,6 +296,9 @@ void eliminarMazo(Mazo*& head, int idMazo){
 
 // ===
 
+/// @brief Cuenta la cantidad de cartas en un mazo (máximo 8)
+/// @param mazo Referencia al mazo
+/// @return Cantidad de cartas en el mazo
 // count cartas in a mazo to make sure we dont go over 8
 int contarCartaEnMazo(Mazo*& mazo){
     // if empty, we have none
@@ -255,6 +319,9 @@ int contarCartaEnMazo(Mazo*& mazo){
     return counter;
 }
 
+/// @brief Agrega una carta a un mazo (máximo 8)
+/// @param mazo Referencia al mazo
+/// @param carta Referencia a la carta a agregar
 // add cards to a deck, as long as we dont have 8 or more
 void agregarCartaAMazo(Mazo*& mazo, Carta*& carta){
     // create new node
@@ -277,6 +344,10 @@ void agregarCartaAMazo(Mazo*& mazo, Carta*& carta){
     return;
 }
 
+/// @brief Busca una carta en un mazo
+/// @param mazo Referencia al mazo
+/// @param carta Referencia a la carta a buscar
+/// @return Puntero al nodo de carta en el mazo o NULL si no existe
 // look to see if we have a card in a deck
 ListaCartas* buscarCartaEnMazo(Mazo*& mazo, Carta*& carta){
 
@@ -299,6 +370,9 @@ ListaCartas* buscarCartaEnMazo(Mazo*& mazo, Carta*& carta){
     return NULL;
 }
 
+/// @brief Elimina una carta de un mazo
+/// @param mazo Referencia al mazo
+/// @param carta Referencia a la carta a eliminar
 // delete a card from a deck but not the card itself
 void eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
 
@@ -339,6 +413,9 @@ void eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
 
 // ===
 
+/// @brief Agrega un mazo a un jugador
+/// @param jugador Referencia al jugador
+/// @param mazo Referencia al mazo a agregar
 // add mazo to a player
 void agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
 
@@ -354,6 +431,10 @@ void agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
     return;
 }
 
+/// @brief Busca un mazo de un jugador
+/// @param jugador Referencia al jugador
+/// @param mazo Referencia al mazo a buscar
+/// @return Puntero al nodo del mazo del jugador o NULL si no existe
 // for a player, check if they have a certain mazo
 MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo){
     
@@ -376,6 +457,9 @@ MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo){
     return NULL; 
 }
 
+/// @brief Elimina un mazo de un jugador
+/// @param jugador Referencia al jugador
+/// @param mazo Referencia al mazo a eliminar
 // delete mazo from player
 void eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
 
@@ -420,6 +504,15 @@ FUNCIONES DE JUGADORES
 =======================
 */
 
+/// @brief Agrega un jugador a la lista (doblemente enlazada, ordenada por nombre)
+/// @param head Puntero al inicio de la lista
+/// @param tail Puntero al final de la lista
+/// @param idJugador ID del nuevo jugador
+/// @param nombreUsuario Nombre de usuario del jugador
+/// @param nivelRey Nivel del rey del jugador
+/// @param trofeos Cantidad de trofeos del jugador
+/// @param idArena ID de la arena del jugador
+/// @param idClan ID del clan del jugador
 // add jugador, doblemente enlazada y ordernada por nombre
 void agregarJugador(Jugador*& head, Jugador*& tail, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
     // create new player
@@ -463,6 +556,10 @@ void agregarJugador(Jugador*& head, Jugador*& tail, int idJugador, string nombre
     return;
 }
 
+/// @brief Busca un jugador por su ID
+/// @param head Puntero al inicio de la lista
+/// @param idJugador ID del jugador a buscar
+/// @return Puntero al jugador encontrado o NULL si no existe
 // searches for a player
 Jugador* buscarJugador(Jugador*& head, int idJugador){
     // check if list empty
@@ -484,6 +581,14 @@ Jugador* buscarJugador(Jugador*& head, int idJugador){
     return NULL;
 }
 
+/// @brief Modifica los valores de un jugador
+/// @param head Puntero al inicio de la lista
+/// @param idJugador ID del jugador a modificar
+/// @param nombreUsuario Nuevo nombre de usuario
+/// @param nivelRey Nuevo nivel del rey
+/// @param trofeos Nuevos trofeos
+/// @param idArena Nuevo ID de arena
+/// @param idClan Nuevo ID de clan
 // modify a player, if you dont want to change a value, just pass the same value again
 void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
     
@@ -510,6 +615,10 @@ void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int n
     return;
 }
 
+/// @brief Elimina un jugador de la lista (doblemente enlazada)
+/// @param head Puntero al inicio de la lista
+/// @param tail Puntero al final de la lista
+/// @param idJugador ID del jugador a eliminar
 // delete a player
 // TODO: Check if jugador has mazos (head->mazos != NULL)
 // TODO: Check if jugador is in a clan (head->idClan != -1)
@@ -570,6 +679,13 @@ FUNCIONES DE CLANES
 =======================
 */
 
+/// @brief Crea un nuevo clan circular
+/// @param head Puntero al inicio de la lista circular
+/// @param idClan ID del nuevo clan
+/// @param nombreClan Nombre del clan
+/// @param region Región del clan
+/// @param cantidadMiembros Cantidad de miembros del clan
+/// @param puntajeClan Puntaje del clan
 // crear nuevo clan y agregarlo al final
 void crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan){
     
@@ -594,6 +710,10 @@ void crearClan(Clan*& head, int idClan, string nombreClan, string region, int ca
     return;
 }
 
+/// @brief Busca un clan por su ID (circular)
+/// @param head Puntero al inicio de la lista circular
+/// @param idClan ID del clan a buscar
+/// @return Puntero al clan encontrado o NULL si no existe
 // look for a clan
 Clan* buscarClan(Clan*& head, int idClan){
     // check if list empty
@@ -615,6 +735,13 @@ Clan* buscarClan(Clan*& head, int idClan){
     return NULL;
 }
 
+/// @brief Modifica los valores de un clan
+/// @param head Puntero al inicio de la lista
+/// @param idClan ID del clan a modificar
+/// @param nombreClan Nuevo nombre del clan
+/// @param region Nueva región del clan
+/// @param cantidadMiembros Nuevo número de miembros
+/// @param puntajeClan Nuevo puntaje del clan
 // change something in a clan
 void modificarClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan){
     // if list empty
@@ -637,6 +764,9 @@ void modificarClan(Clan*& head, int idClan, string nombreClan, string region, in
     clan->puntajeClan = puntajeClan;
 }
 
+/// @brief Elimina un clan de la lista circular
+/// @param head Puntero al inicio de la lista circular
+/// @param idClan ID del clan a eliminar
 // delete clan
 // TO DO: IF THERE ARE PLAYERS IN THE CLAN, DO NOT DELETE
 void eliminarClan(Clan*& head, int idClan){
@@ -689,6 +819,9 @@ void eliminarClan(Clan*& head, int idClan){
 
 // ===
 
+/// @brief Agrega un jugador a un clan
+/// @param clan Referencia al clan
+/// @param jugador Referencia al jugador a agregar
 //add player to a clan
 // TODO: Update player's clan reference (jugador->idClan = clan->idClan)
 void agregarJugadorAClan(Clan*& clan, Jugador*& jugador){
@@ -707,6 +840,10 @@ void agregarJugadorAClan(Clan*& clan, Jugador*& jugador){
     return;
 }
 
+/// @brief Busca un jugador en un clan
+/// @param clan Referencia al clan
+/// @param jugador Referencia al jugador a buscar
+/// @return Puntero al nodo del jugador en el clan o NULL si no existe
 //check if a player is in a clan
 ListaJugadores* buscarJugadorEnClan(Clan*& clan, Jugador*& jugador){
     // check if list empty
@@ -728,6 +865,9 @@ ListaJugadores* buscarJugadorEnClan(Clan*& clan, Jugador*& jugador){
     return NULL; 
 }
 
+/// @brief Elimina un jugador de un clan
+/// @param clan Referencia al clan
+/// @param jugador Referencia al jugador a eliminar
 // delete player from a clan
 // TODO: Reset player's clan reference (jugador->idClan = -1)
 void eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador){
@@ -772,6 +912,12 @@ FUNCIONES DE ARENAS
 =======================
 */
 
+/// @brief Crea una nueva arena
+/// @param head Puntero al inicio de la lista
+/// @param idArena ID de la nueva arena
+/// @param nombreArena Nombre de la arena
+/// @param trofeosMin Trofeos mínimos requeridos
+/// @param trofeosMax Trofeos máximos para entrar
 // create a new arena
 void agregarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax){
     // create new arena
@@ -789,6 +935,10 @@ void agregarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin,
     return;
 }
 
+/// @brief Busca una arena por su ID
+/// @param head Puntero al inicio de la lista
+/// @param idArena ID de la arena a buscar
+/// @return Puntero a la arena encontrada o NULL si no existe
 // look for arena
 Arena* buscarArena(Arena*& head, int idArena){
     // check if list empty
@@ -810,6 +960,12 @@ Arena* buscarArena(Arena*& head, int idArena){
     return NULL;
 }
 
+/// @brief Modifica los valores de una arena
+/// @param head Puntero al inicio de la lista
+/// @param idArena ID de la arena a modificar
+/// @param nombreArena Nuevo nombre de la arena
+/// @param trofeosMin Nuevos trofeos mínimos
+/// @param trofeosMax Nuevos trofeos máximos
 // change arena values
 void modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax){
     // if list empty
@@ -833,6 +989,9 @@ void modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMi
     return;
 }
 
+/// @brief Elimina una arena de la lista
+/// @param head Puntero al inicio de la lista
+/// @param idArena ID de la arena a eliminar
 // delete an arena
 // TO DO: IF THERE ARE PLAYERS IN THE ARENA, DO NOT DELETE 
 void eliminarArena(Arena*& head, int idArena){
@@ -873,6 +1032,9 @@ void eliminarArena(Arena*& head, int idArena){
 
 // ===
 
+/// @brief Agrega un jugador a una arena
+/// @param clan Referencia a la arena
+/// @param jugador Referencia al jugador a agregar
 // add player to arena
 // TODO: Update player's arena reference (jugador->idArena = clan->idArena)
 void agregarJugadorAArena(Arena*& clan, Jugador*& jugador){
@@ -890,6 +1052,10 @@ void agregarJugadorAArena(Arena*& clan, Jugador*& jugador){
     return;
 }
 
+/// @brief Busca un jugador en una arena
+/// @param clan Referencia a la arena
+/// @param jugador Referencia al jugador a buscar
+/// @return Puntero al nodo del jugador en la arena o NULL si no existe
 // check if a player is in an arena
 MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador){
     // check if list empty
@@ -911,6 +1077,9 @@ MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador){
     return NULL; 
 }
 
+/// @brief Elimina un jugador de una arena
+/// @param clan Referencia a la arena
+/// @param jugador Referencia al jugador a eliminar
 // delete a player from an arena
 // TODO: Reset player's arena reference (jugador->idArena = -1)
 void eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador){
@@ -955,10 +1124,163 @@ FUNCIONES DE BATALLA
 =======================
 */
 
-void agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
+/// @brief Crea una nueva batalla circular
+/// @param head Puntero al inicio de la lista circular
+/// @param idBatalla ID de la nueva batalla
+/// @param idJugador1 ID del primer jugador
+/// @param idJugador2 ID del segundo jugador
+/// @param idMazo1 ID del mazo del primer jugador
+/// @param idMazo2 ID del mazo del segundo jugador
+/// @param ganador ID del ganador
+/// @param coronasJ1 Coronas del jugador 1
+/// @param coronasJ2 Coronas del jugador 2
+/// @param duracion Duración de la batalla en segundos
+/// @param IDArena ID de la arena donde se jugó
+/// @param fecha Fecha de la batalla
+// crear batalla y agregarla al final
+void agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
+    // create new battle
+    Batalla* newBattle = new Batalla(idBatalla, idJugador1, idJugador2, idMazo1, idMazo2, ganador, coronasJ1, coronasJ2, duracion, IDArena, fecha);
 
-void modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
+    // if list empty
+    if (head == NULL){
+        head = newBattle;
+        head->proximo = head;
+        head->anterior = head;
+        return;
+    }
 
-Batalla* buscarBatalla(Batalla*& head, int idBatalla);
+    // if not empty, add to the end
+    Batalla* temp = head;
+    while (temp->proximo != head){
+        temp = temp->proximo;
+    }
 
-void eliminarBatalla(Batalla*& head, int idBatalla);
+    temp->proximo = newBattle;
+    newBattle->anterior = temp;
+    newBattle->proximo = head;
+    head->anterior = newBattle;
+    return;
+}
+
+/// @brief Busca una batalla por su ID (circular)
+/// @param head Puntero al inicio de la lista circular
+/// @param idBatalla ID de la batalla a buscar
+/// @return Puntero a la batalla encontrada o NULL si no existe
+// look for a battle
+Batalla* buscarBatalla(Batalla*& head, int idBatalla){
+    // check if list empty
+    if (head == NULL){
+        return NULL;
+    }
+
+    // if list not empty
+    Batalla* temp = head;
+
+    do {
+        if (temp->idBatalla == idBatalla){
+            return temp;
+        }
+        temp = temp->proximo;
+    } while(temp != head);
+
+    // if not found
+    return NULL;
+}
+
+/// @brief Modifica los valores de una batalla
+/// @param head Puntero al inicio de la lista
+/// @param idBatalla ID de la batalla a modificar
+/// @param idJugador1 Nuevo ID del primer jugador
+/// @param idJugador2 Nuevo ID del segundo jugador
+/// @param idMazo1 Nuevo ID del mazo del jugador 1
+/// @param idMazo2 Nuevo ID del mazo del jugador 2
+/// @param ganador Nuevo ganador
+/// @param coronasJ1 Nuevas coronas del jugador 1
+/// @param coronasJ2 Nuevas coronas del jugador 2
+/// @param duracion Nueva duración
+/// @param IDArena Nuevo ID de arena
+/// @param fecha Nueva fecha
+// changes a battle
+void modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // look for battle
+    Batalla* battle = buscarBatalla(head, idBatalla);
+
+    // if battle not found
+    if (battle == NULL){
+        return;
+    }
+
+    // reset everything, if you dont want it changed, just pass what u already had
+    battle->idJugador1 = idJugador1;
+    battle->idJugador2 = idJugador2;
+    battle->idMazo1 = idMazo1;
+    battle->idMazo2 = idMazo2;
+    battle->ganador = ganador;
+    battle->coronasJ1 = coronasJ1;
+    battle->coronasJ2 = coronasJ2;
+    battle->duracion = duracion;
+    battle->idArena = IDArena;
+    battle->fecha = fecha;
+
+    return;
+}
+
+/// @brief Elimina una batalla de la lista circular
+/// @param head Puntero al inicio de la lista circular
+/// @param idBatalla ID de la batalla a eliminar
+// delete a battle
+void eliminarBatalla(Batalla*& head, int idBatalla){
+    // if list empty
+    if (head == NULL){
+        return;
+    }
+
+    // if its not empty
+    // check if we need to delete the head
+    if (head->idBatalla == idBatalla){
+        Batalla* toDelete = head;
+
+        // check if its the only node
+        if (head->proximo == head){
+            head = NULL;
+        } else {
+            Batalla* temp = head;
+
+            while (temp->proximo != head){
+                temp = temp->proximo;
+            }
+
+            temp->proximo = head->proximo;
+            head->proximo->anterior = temp;
+            head = head->proximo;
+        }
+
+        delete toDelete;
+        return;
+    }
+
+    // if it wasnt the head, check the list
+    Batalla* temp = head;
+
+    while (temp->proximo != head && temp->proximo->idBatalla != idBatalla){
+        temp = temp->proximo;
+    }
+
+    // not found in list
+    if (temp->proximo == head){
+        return;
+    }
+
+    // if found
+    Batalla* toDelete = temp->proximo;
+    temp->proximo = temp->proximo->proximo;
+    temp->proximo->anterior = temp;
+    delete toDelete;
+    return;
+}

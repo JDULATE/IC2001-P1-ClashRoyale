@@ -1013,35 +1013,17 @@ FUNCIONES DE ARENAS
 =======================
 */
 
-/// @brief Crea una nueva arena
-/// @param head Puntero al inicio de la lista
-/// @param idArena ID de la nueva arena
-/// @param nombreArena Nombre de la arena
-/// @param trofeosMin Trofeos mínimos requeridos
-/// @param trofeosMax Trofeos máximos para entrar
-// create a new arena
-void agregarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax){
-    // create new arena
-    Arena* newArena = new Arena(idArena, nombreArena, trofeosMin, trofeosMax);
-
-    // if list empty
-    if (head == NULL){
-        head = newArena;
-        return;
-    }
-
-    // if not empty, add to the beginning
-    newArena->proximo = head;
-    head = newArena;
-    return;
-}
-
 /// @brief Busca una arena por su ID
 /// @param head Puntero al inicio de la lista
 /// @param idArena ID de la arena a buscar
 /// @return Puntero a la arena encontrada o NULL si no existe
-// look for arena
 Arena* buscarArena(Arena*& head, int idArena){
+
+    // check if ID is valid
+    if (idArena < 0){
+        return NULL;
+    }
+
     // check if list empty
     if (head == NULL){
         return NULL;
@@ -1061,17 +1043,56 @@ Arena* buscarArena(Arena*& head, int idArena){
     return NULL;
 }
 
-/// @brief Modifica los valores de una arena
+/// @brief Crea una nueva arena
+/// @param head Puntero al inicio de la lista
+/// @param idArena ID de la nueva arena
+/// @param nombreArena Nombre de la arena
+/// @param trofeosMin Trofeos mínimos requeridos
+/// @param trofeosMax Trofeos máximos para entrar
+/// @return true si se crea correctamente, false si hay un error (ID no único o datos inválidos)
+bool agregarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax){
+
+    // check if data is valid
+    if (idArena < 0 || nombreArena == "" || trofeosMin < 0 || trofeosMax < 0 || trofeosMin > trofeosMax){
+        return false;
+    }
+
+    // check if ID is unique
+    if (buscarArena(head, idArena) != NULL){
+        return false;
+    }
+
+    // create new arena
+    Arena* newArena = new Arena(idArena, nombreArena, trofeosMin, trofeosMax);
+
+    // if list empty
+    if (head == NULL){
+        head = newArena;
+        return true;
+    }
+
+    // if not empty, add to the beginning
+    newArena->proximo = head;
+    head = newArena;
+    return true;
+}
+
+/// @brief Modifica los valores de una arena, if you dont want to change a value, just pass the same value again
 /// @param head Puntero al inicio de la lista
 /// @param idArena ID de la arena a modificar
 /// @param nombreArena Nuevo nombre de la arena
 /// @param trofeosMin Nuevos trofeos mínimos
 /// @param trofeosMax Nuevos trofeos máximos
-// change arena values
-void modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax){
+/// @return true si se modifica correctamente, false si hay un error (arena no encontrada o datos inválidos)
+bool modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax){
     // if list empty
     if (head == NULL){
-        return;
+        return false;
+    }
+
+    // check if data is valid
+    if (idArena < 0 || nombreArena == "" || trofeosMin < 0 || trofeosMax < 0 || trofeosMin > trofeosMax){
+        return false;
     }
 
     // look for arena
@@ -1079,7 +1100,7 @@ void modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMi
 
     // if arena not found
     if (arena == NULL){
-        return;
+        return false;
     }
 
     // reset everything, if you dont want it changed, just pass what u already had
@@ -1087,15 +1108,20 @@ void modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMi
     arena->trofeosMin = trofeosMin;
     arena->trofeosMax = trofeosMax;
 
-    return;
+    return true;
 }
 
 /// @brief Elimina una arena de la lista
 /// @param head Puntero al inicio de la lista
 /// @param idArena ID de la arena a eliminar
-// delete an arena
-// TO DO: IF THERE ARE PLAYERS IN THE ARENA, DO NOT DELETE 
-void eliminarArena(Arena*& head, int idArena){
+/// @return true si se elimina correctamente, false si hay un error (arena no encontrada o tiene jugadores asignados)
+bool eliminarArena(Arena*& head, int idArena){
+
+    // check if ID is valid
+    if (idArena < 0){
+        return false;
+    }
+
     // if list empty
     if (head == NULL){
         return;
@@ -1106,9 +1132,15 @@ void eliminarArena(Arena*& head, int idArena){
     // check if we need to delete the head
     if (head->idArena == idArena){
         Arena* toDelete = head;
+
+        // DO NOT DELETE IF THERE ARE STILL PLAYERS IN THE ARENA
+        if (toDelete->jugadores != NULL){
+            return false;
+        }
+
         head = toDelete->proximo;
         delete toDelete;
-        return;
+        return true;
     }
 
     // if it wasnt the head, check the list
@@ -1120,15 +1152,20 @@ void eliminarArena(Arena*& head, int idArena){
 
     // not found in list
     if (temp == NULL || temp->proximo == NULL){
-        return;
+        return false;
     }
 
     // if found
     Arena* toDelete = temp->proximo;
 
+    // DO NOT DELETE IF THERE ARE STILL PLAYERS IN THE ARENA
+    if (toDelete->jugadores != NULL){
+        return false;
+    }
+
     temp->proximo = temp->proximo->proximo;
     delete toDelete;
-    return;
+    return true;
 }
 
 // ===

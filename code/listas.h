@@ -82,10 +82,10 @@ FUNCIONES DE ARENAS
 
 // CRUD de nodo en Arena
 // Crear arenas
-void agregarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax);
-void modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax);
+bool agregarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax);
+bool modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax);
 Arena* buscarArena(Arena*& head, int idArena);
-void eliminarArena(Arena*& head, int idArena);
+bool eliminarArena(Arena*& head, int idArena);
 
 // CRUD de nodo en MiembrosArena
 // Agregar jugadores a arenas

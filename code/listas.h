@@ -38,9 +38,9 @@ bool eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta);
 
 // CRUD de nodo en "MazosJugador"
 // Asignarle mazos a jugadores
-void agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo);
+bool agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo);
 MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo);
-void eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo);
+bool eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo);
 
 /* 
 =======================
@@ -50,10 +50,10 @@ FUNCIONES DE JUGADORES
 
 // CRUD de nodo en "Jugador"
 // Crear jugadores
-void agregarJugador(Jugador*& head, Jugador*& tail,  int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
+bool agregarJugador(Jugador*& head, Jugador*& tail,  int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
 Jugador* buscarJugador(Jugador*& head, int idJugador);
-void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
-void eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador);
+bool modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
+bool eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador);
 
 /* 
 =======================

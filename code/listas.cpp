@@ -450,26 +450,26 @@ bool eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
 /// @brief Agrega un mazo a un jugador
 /// @param jugador Referencia al jugador
 /// @param mazo Referencia al mazo a agregar
-// add mazo to a player
-void agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
+/// @return true si se agrega correctamente, false si hay un error
+
+bool agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
 
     MazosJugador* nuevoMazo = new MazosJugador(mazo);
 
     if (jugador->mazos == NULL){
         jugador->mazos = nuevoMazo;
-        return;
+        return true;
     }
 
     nuevoMazo->proximo = jugador->mazos;
     jugador->mazos = nuevoMazo;
-    return;
+    return true;
 }
 
 /// @brief Busca un mazo de un jugador
 /// @param jugador Referencia al jugador
 /// @param mazo Referencia al mazo a buscar
 /// @return Puntero al nodo del mazo del jugador o NULL si no existe
-// for a player, check if they have a certain mazo
 MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo){
     
     // check if list empty
@@ -494,12 +494,12 @@ MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo){
 /// @brief Elimina un mazo de un jugador
 /// @param jugador Referencia al jugador
 /// @param mazo Referencia al mazo a eliminar
-// delete mazo from player
-void eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
+/// @return true si se elimina correctamente, false si no se encuentra
+bool eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
 
     // if list empty
     if (jugador->mazos == NULL){
-        return;
+        return false;
     }
 
     // if its not empty
@@ -509,7 +509,7 @@ void eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
         MazosJugador* toDelete = jugador->mazos;
         jugador->mazos = toDelete->proximo;
         delete toDelete;
-        return;
+        return true;
     }
 
     // if it wasnt the head, check the list
@@ -521,7 +521,7 @@ void eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
 
     // not found in list
     if (temp == NULL || temp->proximo == NULL){
-        return;
+        return false;
     }
 
     // if found
@@ -529,7 +529,7 @@ void eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
 
     temp->proximo = temp->proximo->proximo;
     delete toDelete;
-    return;
+    return true;
 }
 
 /* 
@@ -538,63 +538,10 @@ FUNCIONES DE JUGADORES
 =======================
 */
 
-/// @brief Agrega un jugador a la lista (doblemente enlazada, ordenada por nombre)
-/// @param head Puntero al inicio de la lista
-/// @param tail Puntero al final de la lista
-/// @param idJugador ID del nuevo jugador
-/// @param nombreUsuario Nombre de usuario del jugador
-/// @param nivelRey Nivel del rey del jugador
-/// @param trofeos Cantidad de trofeos del jugador
-/// @param idArena ID de la arena del jugador
-/// @param idClan ID del clan del jugador
-// add jugador, doblemente enlazada y ordernada por nombre
-void agregarJugador(Jugador*& head, Jugador*& tail, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
-    // create new player
-    Jugador* newPlayer = new Jugador(idJugador, nombreUsuario, nivelRey, trofeos, idArena, idClan);
-
-    // if empty
-    if (head == NULL){
-        head = newPlayer;
-        tail = newPlayer;
-        return;
-    }
-
-    // if not empty
-
-    // check if we have to insert at the head
-    if (nombreUsuario < head->nombreUsuario){
-        newPlayer->proximo = head;
-        head->anterior = newPlayer;
-        head = newPlayer;
-        return;
-    }
-
-    // if not, find the spot
-    Jugador* temp = head;
-
-    while (temp->proximo != NULL && nombreUsuario > temp->proximo->nombreUsuario){
-        temp = temp->proximo;
-    }
-
-    // insert at the end or in the middle
-    newPlayer->proximo = temp->proximo;
-    newPlayer->anterior = temp;
-
-    if (temp->proximo != NULL){
-        temp->proximo->anterior = newPlayer;
-    } else {
-        tail = newPlayer;
-    }
-
-    temp->proximo = newPlayer;
-    return;
-}
-
 /// @brief Busca un jugador por su ID
 /// @param head Puntero al inicio de la lista
 /// @param idJugador ID del jugador a buscar
 /// @return Puntero al jugador encontrado o NULL si no existe
-// searches for a player
 Jugador* buscarJugador(Jugador*& head, int idJugador){
     // check if list empty
     if (head == NULL){
@@ -615,7 +562,70 @@ Jugador* buscarJugador(Jugador*& head, int idJugador){
     return NULL;
 }
 
-/// @brief Modifica los valores de un jugador
+/// @brief Agrega un jugador a la lista (doblemente enlazada, ordenada por nombre)
+/// @param head Puntero al inicio de la lista
+/// @param tail Puntero al final de la lista
+/// @param idJugador ID del nuevo jugador
+/// @param nombreUsuario Nombre de usuario del jugador
+/// @param nivelRey Nivel del rey del jugador
+/// @param trofeos Cantidad de trofeos del jugador
+/// @param idArena ID de la arena del jugador
+/// @param idClan ID del clan del jugador
+/// @return true si se agrega correctamente, false si hay un error (ID no único o datos inválidos)
+bool agregarJugador(Jugador*& head, Jugador*& tail, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
+    
+    // check if data is valid
+    if (idJugador < 0 || nombreUsuario == "" || nivelRey < 0 || trofeos < 0 || idArena < 0 || idClan < 0){
+        return false;
+    }
+
+    // check if ID is unique
+    if (buscarJugador(head, idJugador) != NULL){
+        return false;
+    }
+
+    // create new player
+    Jugador* newPlayer = new Jugador(idJugador, nombreUsuario, nivelRey, trofeos, idArena, idClan);
+
+    // if empty
+    if (head == NULL){
+        head = newPlayer;
+        tail = newPlayer;
+        return true;
+    }
+
+    // if not empty
+
+    // check if we have to insert at the head
+    if (nombreUsuario < head->nombreUsuario){
+        newPlayer->proximo = head;
+        head->anterior = newPlayer;
+        head = newPlayer;
+        return true;
+    }
+
+    // if not, find the spot
+    Jugador* temp = head;
+
+    while (temp->proximo != NULL && nombreUsuario > temp->proximo->nombreUsuario){
+        temp = temp->proximo;
+    }
+
+    // insert at the end or in the middle
+    newPlayer->proximo = temp->proximo;
+    newPlayer->anterior = temp;
+
+    if (temp->proximo != NULL){
+        temp->proximo->anterior = newPlayer;
+    } else {
+        tail = newPlayer;
+    }
+
+    temp->proximo = newPlayer;
+    return true;
+}
+
+/// @brief Modifica los valores de un jugador, if you dont want to change a value, just pass the same value again
 /// @param head Puntero al inicio de la lista
 /// @param idJugador ID del jugador a modificar
 /// @param nombreUsuario Nuevo nombre de usuario
@@ -623,12 +633,17 @@ Jugador* buscarJugador(Jugador*& head, int idJugador){
 /// @param trofeos Nuevos trofeos
 /// @param idArena Nuevo ID de arena
 /// @param idClan Nuevo ID de clan
-// modify a player, if you dont want to change a value, just pass the same value again
-void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
+/// @return true si se modifica correctamente, false si hay un error (jugador no encontrado o datos inválidos)
+bool modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
     
+    // check if data is valid
+    if (idJugador < 0 || nombreUsuario == "" || nivelRey < 0 || trofeos < 0 || idArena < 0 || idClan < 0){
+        return false;
+    }
+
     // if list empty
     if (head == NULL){
-        return;
+        return false;
     }
 
     // look for Jugador
@@ -636,7 +651,7 @@ void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int n
 
     // if carta not found
     if (jugador == NULL){
-        return;
+        return false;
     }
 
     // reset everything, if you dont want it changed, just pass what u already had
@@ -646,27 +661,35 @@ void modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int n
     jugador->idArena = idArena;
     jugador->idClan = idClan;
 
-    return;
+    return true;
 }
 
 /// @brief Elimina un jugador de la lista (doblemente enlazada)
 /// @param head Puntero al inicio de la lista
 /// @param tail Puntero al final de la lista
 /// @param idJugador ID del jugador a eliminar
-// delete a player
-// TODO: Check if jugador has mazos (head->mazos != NULL)
-// TODO: Check if jugador is in a clan (head->idClan != -1)
-// TODO: Check if jugador is in an arena (head->idArena != -1)
-void eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador){
+/// @return true si se elimina correctamente, false si hay un error (jugador no encontrado o tiene mazos asignados)
+bool eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador){
+
     // if list empty
     if (head == NULL){
-        return;
+        return false;
+    }
+
+    // check if ID is valid
+    if (idJugador < 0){
+        return false;
     }
 
     // if its not empty
 
     // check if we need to delete the head
     if (head->idJugador == idJugador){
+
+        if (head->mazos != NULL || head->idClan != 0 || head->idArena != 0){
+            return false;
+        }
+
         Jugador* toDelete = head;
         head = toDelete->proximo;
 
@@ -677,7 +700,7 @@ void eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador){
         }
 
         delete toDelete;
-        return;
+        return true;
     }
 
     // if it wasnt the head, check the list
@@ -689,10 +712,16 @@ void eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador){
 
     // not found in list
     if (temp == NULL || temp->proximo == NULL){
-        return;
+        return false;
     }
 
     // if found
+
+    // check if the player has mazos assigned or is in a clan or arena, if so we cant delete
+    if (temp->proximo->mazos != NULL || temp->proximo->idClan != 0 || temp->proximo->idArena != 0){
+        return false;
+    }
+
     Jugador* toDelete = temp->proximo;
 
     temp->proximo = temp->proximo->proximo;
@@ -704,7 +733,7 @@ void eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador){
     }
 
     delete toDelete;
-    return;
+    return true;
 }
 
 /* 
@@ -712,37 +741,6 @@ void eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador){
 FUNCIONES DE CLANES
 =======================
 */
-
-/// @brief Crea un nuevo clan circular
-/// @param head Puntero al inicio de la lista circular
-/// @param idClan ID del nuevo clan
-/// @param nombreClan Nombre del clan
-/// @param region Región del clan
-/// @param cantidadMiembros Cantidad de miembros del clan
-/// @param puntajeClan Puntaje del clan
-// crear nuevo clan y agregarlo al final
-void crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan){
-    
-    //create new clan
-    Clan* newClan = new Clan(idClan, nombreClan, region, cantidadMiembros, puntajeClan);
-
-    // if list empty
-    if (head == NULL){
-        head = newClan;
-        head->proximo = head;
-        return;
-    }
-
-    // if not empty
-    Clan* temp = head;
-    while (temp->proximo != head){
-        temp = temp->proximo;
-    }
-
-    temp->proximo = newClan;
-    newClan->proximo = head;
-    return;
-}
 
 /// @brief Busca un clan por su ID (circular)
 /// @param head Puntero al inicio de la lista circular
@@ -767,6 +765,36 @@ Clan* buscarClan(Clan*& head, int idClan){
 
     // if not found
     return NULL;
+}
+
+/// @brief [DO NOT USE INDEX 0 FOR CLANES, IT MEANS NO CLAN] Crea un nuevo clan y lo agrega a la lista circular 
+/// @param head Puntero al inicio de la lista circular
+/// @param idClan ID del nuevo clan
+/// @param nombreClan Nombre del clan
+/// @param region Región del clan
+/// @param cantidadMiembros Cantidad de miembros del clan
+/// @param puntajeClan Puntaje del clan
+void crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan){
+    
+    //create new clan
+    Clan* newClan = new Clan(idClan, nombreClan, region, cantidadMiembros, puntajeClan);
+
+    // if list empty
+    if (head == NULL){
+        head = newClan;
+        head->proximo = head;
+        return;
+    }
+
+    // if not empty
+    Clan* temp = head;
+    while (temp->proximo != head){
+        temp = temp->proximo;
+    }
+
+    temp->proximo = newClan;
+    newClan->proximo = head;
+    return;
 }
 
 /// @brief Modifica los valores de un clan

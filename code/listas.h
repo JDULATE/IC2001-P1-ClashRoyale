@@ -22,10 +22,10 @@ FUNCIONES DE MAZOS
 */
 
 // CRUD - Mazos (lista simplemente enlazada)
-bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
+bool crearMazo(Mazo*& head, Jugador*& jugador, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
 Mazo* buscarMazo(Mazo*& head, int idMazo);
 bool modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
-bool eliminarMazo(Mazo*& head, int idMazo);
+bool eliminarMazo(Mazo*& head, Jugador*& jugador, int idMazo);
 
 // Cartas en Mazos (lista anidada)
 int contarCartaEnMazo(Mazo*& mazo);
@@ -91,8 +91,9 @@ FUNCIONES DE BATALLA
 */
 
 // CRUD - Batallas (lista circular doblemente enlazada)
-bool agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
-bool modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
+bool verificarDatosBatalla(Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int coronasJ1, int coronasJ2, int idArena);
+bool agregarBatalla(Batalla*& head, Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
+bool modificarBatalla(Batalla*& head, Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
 Batalla* buscarBatalla(Batalla*& head, int idBatalla);
 bool eliminarBatalla(Batalla*& head, int idBatalla);
 

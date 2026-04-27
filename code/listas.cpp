@@ -169,6 +169,90 @@ FUNCIONES DE MAZOS
 =======================
 */
 
+/// @brief [DO NOT USE] Agrega un mazo a un jugador
+/// @param jugador Referencia al jugador
+/// @param mazo Referencia al mazo a agregar
+/// @return true si se agrega correctamente, false si hay un error
+bool agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
+
+    MazosJugador* nuevoMazo = new MazosJugador(mazo);
+
+    if (jugador->mazos == NULL){
+        jugador->mazos = nuevoMazo;
+        return true;
+    }
+
+    nuevoMazo->proximo = jugador->mazos;
+    jugador->mazos = nuevoMazo;
+    return true;
+}
+
+/// @brief [DO NOT USE] Busca un mazo de un jugador
+/// @param jugador Referencia al jugador
+/// @param mazo Referencia al mazo a buscar
+/// @return Puntero al nodo del mazo del jugador o NULL si no existe
+MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo){
+
+    // check if list empty
+    if (jugador->mazos == NULL){
+        return NULL;
+    }
+
+    // if list not empty
+    MazosJugador* temp = jugador->mazos;
+
+    while(temp != NULL){
+        if (temp->mazos->idMazo = mazo->idMazo){
+            return temp;
+        }
+        temp = temp->proximo;
+    }
+
+    // if not found
+    return NULL;
+}
+
+/// @brief [DO NOT USE] Elimina un mazo de un jugador
+/// @param jugador Referencia al jugador
+/// @param mazo Referencia al mazo a eliminar
+/// @return true si se elimina correctamente, false si no se encuentra
+bool eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
+
+    // if list empty
+    if (jugador->mazos == NULL){
+        return false;
+    }
+
+    // if its not empty
+
+    // check if we need to delete the head
+    if (jugador->mazos->mazos->idMazo == mazo->idMazo){
+        MazosJugador* toDelete = jugador->mazos;
+        jugador->mazos = toDelete->proximo;
+        delete toDelete;
+        return true;
+    }
+
+    // if it wasnt the head, check the list
+    MazosJugador* temp = jugador->mazos;
+
+    while (temp != NULL && temp->proximo != NULL && temp->proximo->mazos->idMazo != mazo->idMazo){
+        temp = temp->proximo;
+    }
+
+    // not found in list
+    if (temp == NULL || temp->proximo == NULL){
+        return false;
+    }
+
+    // if found
+    MazosJugador* toDelete = temp->proximo;
+
+    temp->proximo = temp->proximo->proximo;
+    delete toDelete;
+    return true;
+}
+
 /// @brief Busca un mazo por su ID
 /// @param head Puntero al inicio de la lista
 /// @param idMazo ID del mazo a buscar
@@ -206,7 +290,7 @@ Mazo* buscarMazo(Mazo*& head, int idMazo){
 /// @param tipoMazo Tipo del mazo
 /// @param idJugador ID del jugador propietario
 /// @return true si se crea correctamente, false si hay un error
-bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
+bool crearMazo(Mazo*& head, Jugador*& jugador, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
 
     // check if data is valid
     if (idMazo < 0 || nombreMazo == "" || tipoMazo == "" || idJugador < 0){
@@ -224,6 +308,7 @@ bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int 
     // if list was empty
     if (head == NULL){
         head = nuevoMazo;
+        agregarMazoAJugador(jugador, nuevoMazo);
         return true;
     }
 
@@ -235,6 +320,7 @@ bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int 
     }
 
     temp->proximo = nuevoMazo;
+    agregarMazoAJugador(jugador, nuevoMazo);
     return true;
 }
 
@@ -266,7 +352,6 @@ bool modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, 
     }
 
     // reset everything, if you dont want it changed, just pass what u already had
-    mazo->idJugador = idJugador;
     mazo->nombreMazo = nombreMazo;
     mazo->tipoMazo = tipoMazo;
 
@@ -277,7 +362,7 @@ bool modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, 
 /// @param head Puntero al inicio de la lista
 /// @param idMazo ID del mazo a eliminar
 /// @return true si se elimina correctamente, false si hay un error (mazo no existe o tiene cartas)
-bool eliminarMazo(Mazo*& head, int idMazo){
+bool eliminarMazo(Mazo*& head, Jugador*& jugador, int idMazo){
 
     // check if ID is valid
     if (idMazo < 0){
@@ -301,6 +386,7 @@ bool eliminarMazo(Mazo*& head, int idMazo){
         }
 
         head = toDelete->proximo;
+        eliminarMazoAJugador(jugador, toDelete);
         delete toDelete;
         return true;
     }
@@ -325,6 +411,7 @@ bool eliminarMazo(Mazo*& head, int idMazo){
     }
 
     temp->proximo = temp->proximo->proximo;
+    eliminarMazoAJugador(jugador, toDelete);
     delete toDelete;
     return true;
 }
@@ -439,92 +526,6 @@ bool eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
 
     // if found
     ListaCartas* toDelete = temp->proximo;
-
-    temp->proximo = temp->proximo->proximo;
-    delete toDelete;
-    return true;
-}
-
-// ===
-
-/// @brief Agrega un mazo a un jugador
-/// @param jugador Referencia al jugador
-/// @param mazo Referencia al mazo a agregar
-/// @return true si se agrega correctamente, false si hay un error
-bool agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
-
-    MazosJugador* nuevoMazo = new MazosJugador(mazo);
-
-    if (jugador->mazos == NULL){
-        jugador->mazos = nuevoMazo;
-        return true;
-    }
-
-    nuevoMazo->proximo = jugador->mazos;
-    jugador->mazos = nuevoMazo;
-    return true;
-}
-
-/// @brief Busca un mazo de un jugador
-/// @param jugador Referencia al jugador
-/// @param mazo Referencia al mazo a buscar
-/// @return Puntero al nodo del mazo del jugador o NULL si no existe
-MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo){
-
-    // check if list empty
-    if (jugador->mazos == NULL){
-        return NULL;
-    }
-
-    // if list not empty
-    MazosJugador* temp = jugador->mazos;
-
-    while(temp != NULL){
-        if (temp->mazos->idMazo = mazo->idMazo){
-            return temp;
-        }
-        temp = temp->proximo;
-    }
-
-    // if not found
-    return NULL;
-}
-
-/// @brief Elimina un mazo de un jugador
-/// @param jugador Referencia al jugador
-/// @param mazo Referencia al mazo a eliminar
-/// @return true si se elimina correctamente, false si no se encuentra
-bool eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
-
-    // if list empty
-    if (jugador->mazos == NULL){
-        return false;
-    }
-
-    // if its not empty
-
-    // check if we need to delete the head
-    if (jugador->mazos->mazos->idMazo == mazo->idMazo){
-        MazosJugador* toDelete = jugador->mazos;
-        jugador->mazos = toDelete->proximo;
-        delete toDelete;
-        return true;
-    }
-
-    // if it wasnt the head, check the list
-    MazosJugador* temp = jugador->mazos;
-
-    while (temp != NULL && temp->proximo != NULL && temp->proximo->mazos->idMazo != mazo->idMazo){
-        temp = temp->proximo;
-    }
-
-    // not found in list
-    if (temp == NULL || temp->proximo == NULL){
-        return false;
-    }
-
-    // if found
-    MazosJugador* toDelete = temp->proximo;
 
     temp->proximo = temp->proximo->proximo;
     delete toDelete;
@@ -1195,11 +1196,16 @@ MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador){
 /// @brief Agrega un jugador a una arena
 /// @param clan Referencia a la arena
 /// @param jugador Referencia al jugador a agregar
-/// @return true si se agrega correctamente, false si hay un error (jugador ya en arena)
+/// @return true si se agrega correctamente, false si hay un error (jugador ya en arena o no cumple requisitos de trofeos)
 bool agregarJugadorAArena(Arena*& clan, Jugador*& jugador){
 
     // check if player is already in an arena
     if (jugador->idArena != 0){
+        return false;
+    }
+
+    // check if player has correct trophies to enter the arena
+    if (jugador->trofeos < clan->trofeosMin || jugador->trofeos > clan->trofeosMax){
         return false;
     }
 
@@ -1296,6 +1302,59 @@ Batalla* buscarBatalla(Batalla*& head, int idBatalla){
     return NULL;
 }
 
+/// @brief Verifica que los datos de una batalla sean válidos
+/// @param jugadores Puntero al inicio de la lista de jugadores
+/// @param mazos Puntero al inicio de la lista de mazos
+/// @param arenas Puntero al inicio de la lista de arenas
+/// @param idJugador1 ID del primer jugador
+/// @param idJugador2 ID del segundo jugador
+/// @param idMazo1 ID del mazo del primer jugador
+/// @param idMazo2 ID del mazo del segundo jugador
+/// @param idArena ID de la arena
+/// @return true si todos los datos son válidos, false si hay algún error
+bool verificarDatosBatalla(Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int coronasJ1, int coronasJ2, int idArena){
+    
+    // verificar que jugadores existen
+    Jugador* j1 = buscarJugador(jugadores, idJugador1);
+    Jugador* j2 = buscarJugador(jugadores, idJugador2);
+    
+    if (j1 == NULL || j2 == NULL){
+        return false;
+    }
+
+    // verificar que las coronas de los jugadores sean las correctas
+    if (coronasJ1 != j1->trofeos || coronasJ2 != j2->trofeos){
+        return false;
+    }
+    
+    // verificar que mazos existen
+    Mazo* m1 = buscarMazo(mazos, idMazo1);
+    Mazo* m2 = buscarMazo(mazos, idMazo2);
+    
+    if (m1 == NULL || m2 == NULL){
+        return false;
+    }
+    
+    // verificar que los mazos pertenecen a los jugadores correctos
+    if (m1->idJugador != idJugador1 || m2->idJugador != idJugador2){
+        return false;
+    }
+
+    // verificar que los mazos tengan 8 cartas
+    if (contarCartaEnMazo(m1) != 8 || contarCartaEnMazo(m2) != 8){
+        return false;
+    }
+    
+    // verificar que la arena existe
+    Arena* arena = buscarArena(arenas, idArena);
+    
+    if (arena == NULL){
+        return false;
+    }
+    
+    return true;
+}
+
 /// @brief [CHECK MAZOS, PLAYERS & ARENA BEFOREHAND] Crea una nueva batalla circular
 /// @param head Puntero al inicio de la lista circular
 /// @param idBatalla ID de la nueva batalla
@@ -1310,12 +1369,18 @@ Batalla* buscarBatalla(Batalla*& head, int idBatalla){
 /// @param IDArena ID de la arena donde se jugó
 /// @param fecha Fecha de la batalla
 /// @return true si se crea correctamente, false si hay un error (ID no único o datos inválidos)
-bool agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
+bool agregarBatalla(Batalla*& head, Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
 
     // check if data is valid
     if (idBatalla < 0 || idJugador1 < 0 || idJugador2 < 0 || idMazo1 < 0 || idMazo2 < 0 || ganador < 0 || coronasJ1 < 0 || coronasJ2 < 0 || duracion < 0 || IDArena < 0 || fecha == ""){
         return false;
     }
+
+    // check if data is valid
+    if (verificarDatosBatalla(jugadores, mazos, arenas, idJugador1, idJugador2, idMazo1, idMazo2, coronasJ1, coronasJ2, IDArena) == false){
+        return false;
+    }
+
 
     // check if ID is unique
     if (buscarBatalla(head, idBatalla) != NULL){
@@ -1360,10 +1425,15 @@ bool agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador
 /// @param IDArena Nuevo ID de arena
 /// @param fecha Nueva fecha
 /// @return true si se modifica correctamente, false si hay un error (batalla no encontrada o datos inválidos)
-bool modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
+bool modificarBatalla(Batalla*& head, Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
 
     // check if data is valid
     if (idBatalla < 0 || idJugador1 < 0 || idJugador2 < 0 || idMazo1 < 0 || idMazo2 < 0 || ganador < 0 || coronasJ1 < 0 || coronasJ2 < 0 || duracion < 0 || IDArena < 0 || fecha == ""){
+        return false;
+    }
+
+    // check if data is valid
+    if (verificarDatosBatalla(jugadores, mazos, arenas, idJugador1, idJugador2, idMazo1, idMazo2, coronasJ1, coronasJ2, IDArena) == false){
         return false;
     }
 

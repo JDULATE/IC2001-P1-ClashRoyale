@@ -1296,6 +1296,54 @@ Batalla* buscarBatalla(Batalla*& head, int idBatalla){
     return NULL;
 }
 
+/// @brief Verifica que los datos de una batalla sean válidos
+/// @param jugadores Puntero al inicio de la lista de jugadores
+/// @param mazos Puntero al inicio de la lista de mazos
+/// @param arenas Puntero al inicio de la lista de arenas
+/// @param idJugador1 ID del primer jugador
+/// @param idJugador2 ID del segundo jugador
+/// @param idMazo1 ID del mazo del primer jugador
+/// @param idMazo2 ID del mazo del segundo jugador
+/// @param idArena ID de la arena
+/// @return true si todos los datos son válidos, false si hay algún error
+bool verificarDatosBatalla(Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int idArena){
+    
+    // verificar que jugadores existen
+    Jugador* j1 = buscarJugador(jugadores, idJugador1);
+    Jugador* j2 = buscarJugador(jugadores, idJugador2);
+    
+    if (j1 == NULL || j2 == NULL){
+        return false;
+    }
+    
+    // verificar que mazos existen
+    Mazo* m1 = buscarMazo(mazos, idMazo1);
+    Mazo* m2 = buscarMazo(mazos, idMazo2);
+    
+    if (m1 == NULL || m2 == NULL){
+        return false;
+    }
+    
+    // verificar que los mazos pertenecen a los jugadores correctos
+    if (m1->idJugador != idJugador1 || m2->idJugador != idJugador2){
+        return false;
+    }
+
+    // verificar que los mazos tengan 8 cartas
+    if (contarCartaEnMazo(m1) != 8 || contarCartaEnMazo(m2) != 8){
+        return false;
+    }
+    
+    // verificar que la arena existe
+    Arena* arena = buscarArena(arenas, idArena);
+    
+    if (arena == NULL){
+        return false;
+    }
+    
+    return true;
+}
+
 /// @brief [CHECK MAZOS, PLAYERS & ARENA BEFOREHAND] Crea una nueva batalla circular
 /// @param head Puntero al inicio de la lista circular
 /// @param idBatalla ID de la nueva batalla
@@ -1310,12 +1358,18 @@ Batalla* buscarBatalla(Batalla*& head, int idBatalla){
 /// @param IDArena ID de la arena donde se jugó
 /// @param fecha Fecha de la batalla
 /// @return true si se crea correctamente, false si hay un error (ID no único o datos inválidos)
-bool agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
+bool agregarBatalla(Batalla*& head, Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
 
     // check if data is valid
     if (idBatalla < 0 || idJugador1 < 0 || idJugador2 < 0 || idMazo1 < 0 || idMazo2 < 0 || ganador < 0 || coronasJ1 < 0 || coronasJ2 < 0 || duracion < 0 || IDArena < 0 || fecha == ""){
         return false;
     }
+
+    // check if data is valid
+    if (verificarDatosBatalla(jugadores, mazos, arenas, idJugador1, idJugador2, idMazo1, idMazo2, IDArena) == false){
+        return false;
+    }
+
 
     // check if ID is unique
     if (buscarBatalla(head, idBatalla) != NULL){
@@ -1360,10 +1414,15 @@ bool agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador
 /// @param IDArena Nuevo ID de arena
 /// @param fecha Nueva fecha
 /// @return true si se modifica correctamente, false si hay un error (batalla no encontrada o datos inválidos)
-bool modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
+bool modificarBatalla(Batalla*& head, Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
 
     // check if data is valid
     if (idBatalla < 0 || idJugador1 < 0 || idJugador2 < 0 || idMazo1 < 0 || idMazo2 < 0 || ganador < 0 || coronasJ1 < 0 || coronasJ2 < 0 || duracion < 0 || IDArena < 0 || fecha == ""){
+        return false;
+    }
+
+    // check if data is valid
+    if (verificarDatosBatalla(jugadores, mazos, arenas, idJugador1, idJugador2, idMazo1, idMazo2, IDArena) == false){
         return false;
     }
 

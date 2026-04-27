@@ -914,32 +914,10 @@ bool eliminarClan(Clan*& head, int idClan){
 
 // ===
 
-/// @brief Agrega un jugador a un clan
-/// @param clan Referencia al clan
-/// @param jugador Referencia al jugador a agregar
-//add player to a clan
-// TODO: Update player's clan reference (jugador->idClan = clan->idClan)
-void agregarJugadorAClan(Clan*& clan, Jugador*& jugador){
-
-    ListaJugadores* newPlayer = new ListaJugadores(jugador);
-
-    // check if empty
-    if (clan->jugadores == NULL){
-        clan->jugadores = newPlayer;
-        return;
-    }
-
-    // if not empty, add to the beginning
-    newPlayer->proximo = clan->jugadores;
-    clan->jugadores = newPlayer;
-    return;
-}
-
 /// @brief Busca un jugador en un clan
 /// @param clan Referencia al clan
 /// @param jugador Referencia al jugador a buscar
 /// @return Puntero al nodo del jugador en el clan o NULL si no existe
-//check if a player is in a clan
 ListaJugadores* buscarJugadorEnClan(Clan*& clan, Jugador*& jugador){
     // check if list empty
     if (clan->jugadores == NULL){
@@ -960,15 +938,41 @@ ListaJugadores* buscarJugadorEnClan(Clan*& clan, Jugador*& jugador){
     return NULL; 
 }
 
+/// @brief Agrega un jugador a un clan
+/// @param clan Referencia al clan
+/// @param jugador Referencia al jugador a agregar
+/// @return true si se agrega correctamente, false si hay un error (jugador ya en clan)
+bool agregarJugadorAClan(Clan*& clan, Jugador*& jugador){
+
+    ListaJugadores* newPlayer = new ListaJugadores(jugador);
+
+    // check if player is already in a clan
+    if (jugador->idClan != 0){
+        return false;
+    }
+
+    jugador->idClan = clan->idClan;
+
+    // check if empty
+    if (clan->jugadores == NULL){
+        clan->jugadores = newPlayer;
+        return true;
+    }
+
+    // if not empty, add to the beginning
+    newPlayer->proximo = clan->jugadores;
+    clan->jugadores = newPlayer;
+    return true;
+}
+
 /// @brief Elimina un jugador de un clan
 /// @param clan Referencia al clan
 /// @param jugador Referencia al jugador a eliminar
-// delete player from a clan
-// TODO: Reset player's clan reference (jugador->idClan = -1)
-void eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador){
+/// @return true si se elimina correctamente, false si no se encuentra
+bool eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador){
     // if list empty
     if (clan->jugadores == NULL){
-        return;
+        return false;
     }
 
     // if its not empty
@@ -978,7 +982,8 @@ void eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador){
         ListaJugadores* toDelete = clan->jugadores;
         clan->jugadores = toDelete->proximo;
         delete toDelete;
-        return;
+        jugador->idClan = 0;
+        return true;
     }
 
     // if it wasnt the head, check the list
@@ -990,7 +995,7 @@ void eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador){
 
     // not found in list
     if (temp == NULL || temp->proximo == NULL){
-        return;
+        return false;
     }
 
     // if found
@@ -998,7 +1003,8 @@ void eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador){
 
     temp->proximo = temp->proximo->proximo;
     delete toDelete;
-    return;
+    jugador->idClan = 0;
+    return true;
 }
 
 /* 

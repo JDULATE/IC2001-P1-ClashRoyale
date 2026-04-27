@@ -70,9 +70,9 @@ bool eliminarClan(Clan*& head, int idClan);
 
 // CRUD de nodo en ListaJugadores
 // Aregar jugadores a un clan
-void agregarJugadorAClan(Clan*& clan, Jugador*& jugador);
+bool agregarJugadorAClan(Clan*& clan, Jugador*& jugador);
 ListaJugadores* buscarJugadorEnClan(Clan*& clan, Jugador*& jugador);
-void eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador);
+bool eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador);
 
 /* 
 =======================

@@ -2,10 +2,10 @@
 #include "listas.h"
 
 /*
- * =======================
- * FUNCIONES DE CARTAS
- * =======================
- */
+=======================
+FUNCIONES DE CARTAS
+=======================
+*/
 
 /// @brief Busca una carta por su ID en la lista
 /// @param head Puntero al inicio de la lista
@@ -164,10 +164,10 @@ bool eliminarCarta(Carta*& head, int idCarta){
 }
 
 /*
- * =======================
- * FUNCIONES DE MAZOS
- * =======================
- */
+=======================
+FUNCIONES DE MAZOS
+=======================
+*/
 
 /// @brief Busca un mazo por su ID
 /// @param head Puntero al inicio de la lista
@@ -532,10 +532,10 @@ bool eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
 }
 
 /*
- * =======================
- * FUNCIONES DE JUGADORES
- * =======================
- */
+=======================
+FUNCIONES DE JUGADORES
+=======================
+*/
 
 /// @brief Busca un jugador por su ID
 /// @param head Puntero al inicio de la lista
@@ -736,10 +736,10 @@ bool eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador){
 }
 
 /*
- * =======================
- * FUNCIONES DE CLANES
- * =======================
- */
+=======================
+FUNCIONES DE CLANES
+=======================
+*/
 
 /// @brief Busca un clan por su ID (circular)
 /// @param head Puntero al inicio de la lista circular
@@ -1006,10 +1006,10 @@ bool eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador){
 }
 
 /*
- * =======================
- * FUNCIONES DE ARENAS
- * =======================
- */
+=======================
+FUNCIONES DE ARENAS
+=======================
+*/
 
 /// @brief Busca una arena por su ID
 /// @param head Puntero al inicio de la lista
@@ -1262,10 +1262,10 @@ bool eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador){
 }
 
 /*
- * =======================
- * FUNCIONES DE BATALLA
- * =======================
- */
+=======================
+FUNCIONES DE BATALLA
+=======================
+*/
 
 /// @brief Busca una batalla por su ID
 /// @param head Puntero al inicio de la lista circular

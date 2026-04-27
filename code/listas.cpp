@@ -2,10 +2,10 @@
 #include "listas.h"
 
 /*
-=======================
-FUNCIONES DE CARTAS
-=======================
-*/
+ * =======================
+ * FUNCIONES DE CARTAS
+ * =======================
+ */
 
 /// @brief Busca una carta por su ID en la lista
 /// @param head Puntero al inicio de la lista
@@ -51,7 +51,7 @@ Carta* buscarCarta(Carta*& head, int idCarta){
 /// @param vidaBase Vida base de la carta
 /// @return true si se agrega correctamente, false si hay un error
 bool agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase){
-    
+
     // Check if data is valid
     if (idCarta < 0 || nombre == "" || rareza == "" || tipo == "" || costoElixir <= 0 || dannoBase <= 0 || vidaBase <= 0){
         return false;
@@ -70,7 +70,7 @@ bool agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, strin
         head = nuevaCarta;
         return true;
     }
-    
+
     // if list not empty
     nuevaCarta->proximo = head;
     head = nuevaCarta;
@@ -163,11 +163,11 @@ bool eliminarCarta(Carta*& head, int idCarta){
     return true;
 }
 
-/* 
-=======================
-FUNCIONES DE MAZOS
-=======================
-*/
+/*
+ * =======================
+ * FUNCIONES DE MAZOS
+ * =======================
+ */
 
 /// @brief Busca un mazo por su ID
 /// @param head Puntero al inicio de la lista
@@ -207,7 +207,7 @@ Mazo* buscarMazo(Mazo*& head, int idMazo){
 /// @param idJugador ID del jugador propietario
 /// @return true si se crea correctamente, false si hay un error
 bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
-    
+
     // check if data is valid
     if (idMazo < 0 || nombreMazo == "" || tipoMazo == "" || idJugador < 0){
         return false;
@@ -246,7 +246,7 @@ bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int 
 /// @param idJugador Nuevo ID del propietario
 /// @return true si se modifica correctamente, false si hay un error
 bool modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
-    
+
     // check if data is valid
     if (idMazo < 0 || nombreMazo == "" || tipoMazo == "" || idJugador < 0){
         return false;
@@ -288,7 +288,7 @@ bool eliminarMazo(Mazo*& head, int idMazo){
     if (head == NULL){
         return false;
     }
- 
+
 
     // if its not empty
 
@@ -470,7 +470,7 @@ bool agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
 /// @param mazo Referencia al mazo a buscar
 /// @return Puntero al nodo del mazo del jugador o NULL si no existe
 MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo){
-    
+
     // check if list empty
     if (jugador->mazos == NULL){
         return NULL;
@@ -487,7 +487,7 @@ MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo){
     }
 
     // if not found
-    return NULL; 
+    return NULL;
 }
 
 /// @brief Elimina un mazo de un jugador
@@ -531,11 +531,11 @@ bool eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
     return true;
 }
 
-/* 
-=======================
-FUNCIONES DE JUGADORES
-=======================
-*/
+/*
+ * =======================
+ * FUNCIONES DE JUGADORES
+ * =======================
+ */
 
 /// @brief Busca un jugador por su ID
 /// @param head Puntero al inicio de la lista
@@ -572,7 +572,7 @@ Jugador* buscarJugador(Jugador*& head, int idJugador){
 /// @param idClan ID del clan del jugador
 /// @return true si se agrega correctamente, false si hay un error (ID no único o datos inválidos)
 bool agregarJugador(Jugador*& head, Jugador*& tail, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
-    
+
     // check if data is valid
     if (idJugador < 0 || nombreUsuario == "" || nivelRey < 0 || trofeos < 0 || idArena < 0 || idClan < 0){
         return false;
@@ -634,7 +634,7 @@ bool agregarJugador(Jugador*& head, Jugador*& tail, int idJugador, string nombre
 /// @param idClan Nuevo ID de clan
 /// @return true si se modifica correctamente, false si hay un error (jugador no encontrado o datos inválidos)
 bool modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
-    
+
     // check if data is valid
     if (idJugador < 0 || nombreUsuario == "" || nivelRey < 0 || trofeos < 0 || idArena < 0 || idClan < 0){
         return false;
@@ -735,11 +735,11 @@ bool eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador){
     return true;
 }
 
-/* 
-=======================
-FUNCIONES DE CLANES
-=======================
-*/
+/*
+ * =======================
+ * FUNCIONES DE CLANES
+ * =======================
+ */
 
 /// @brief Busca un clan por su ID (circular)
 /// @param head Puntero al inicio de la lista circular
@@ -765,7 +765,7 @@ Clan* buscarClan(Clan*& head, int idClan){
     return NULL;
 }
 
-/// @brief [DO NOT USE INDEX 0 FOR CLANES, IT MEANS NO CLAN] Crea un nuevo clan y lo agrega a la lista circular 
+/// @brief [DO NOT USE INDEX 0 FOR CLANES, IT MEANS NO CLAN] Crea un nuevo clan y lo agrega a la lista circular
 /// @param head Puntero al inicio de la lista circular
 /// @param idClan ID del nuevo clan
 /// @param nombreClan Nombre del clan
@@ -774,7 +774,7 @@ Clan* buscarClan(Clan*& head, int idClan){
 /// @param puntajeClan Puntaje del clan
 /// @return true si se crea correctamente, false si hay un error (ID no único o datos inválidos)
 bool crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan){
-    
+
     // check if data is valid
     if (idClan < 0 || nombreClan == "" || region == "" || cantidadMiembros < 0 || puntajeClan < 0){
         return false;
@@ -821,7 +821,7 @@ bool modificarClan(Clan*& head, int idClan, string nombreClan, string region, in
         return false;
     }
 
-        // check if data is valid
+    // check if data is valid
     if (idClan < 0 || nombreClan == "" || region == "" || cantidadMiembros < 0 || puntajeClan < 0){
         return false;
     }
@@ -846,7 +846,6 @@ bool modificarClan(Clan*& head, int idClan, string nombreClan, string region, in
 /// @param head Puntero al inicio de la lista circular
 /// @param idClan ID del clan a eliminar
 /// @return true si se elimina correctamente, false si hay un error (clan no encontrado o tiene jugadores asignados)
-// TO DO: IF THERE ARE PLAYERS IN THE CLAN, DO NOT DELETE
 bool eliminarClan(Clan*& head, int idClan){
     // if list empty
     if (head == NULL){
@@ -934,7 +933,7 @@ ListaJugadores* buscarJugadorEnClan(Clan*& clan, Jugador*& jugador){
     }
 
     // if not found
-    return NULL; 
+    return NULL;
 }
 
 /// @brief Agrega un jugador a un clan
@@ -1006,11 +1005,11 @@ bool eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador){
     return true;
 }
 
-/* 
-=======================
-FUNCIONES DE ARENAS
-=======================
-*/
+/*
+ * =======================
+ * FUNCIONES DE ARENAS
+ * =======================
+ */
 
 /// @brief Busca una arena por su ID
 /// @param head Puntero al inicio de la lista
@@ -1190,7 +1189,7 @@ MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador){
     }
 
     // if not found
-    return NULL; 
+    return NULL;
 }
 
 /// @brief Agrega un jugador a una arena
@@ -1262,11 +1261,11 @@ bool eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador){
     return true;
 }
 
-/* 
-=======================
-FUNCIONES DE BATALLA
-=======================
-*/
+/*
+ * =======================
+ * FUNCIONES DE BATALLA
+ * =======================
+ */
 
 /// @brief Busca una batalla por su ID
 /// @param head Puntero al inicio de la lista circular
@@ -1312,7 +1311,7 @@ Batalla* buscarBatalla(Batalla*& head, int idBatalla){
 /// @param fecha Fecha de la batalla
 /// @return true si se crea correctamente, false si hay un error (ID no único o datos inválidos)
 bool agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
-    
+
     // check if data is valid
     if (idBatalla < 0 || idJugador1 < 0 || idJugador2 < 0 || idMazo1 < 0 || idMazo2 < 0 || ganador < 0 || coronasJ1 < 0 || coronasJ2 < 0 || duracion < 0 || IDArena < 0 || fecha == ""){
         return false;
@@ -1322,7 +1321,7 @@ bool agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador
     if (buscarBatalla(head, idBatalla) != NULL){
         return false;
     }
-    
+
     // create new battle
     Batalla* newBattle = new Batalla(idBatalla, idJugador1, idJugador2, idMazo1, idMazo2, ganador, coronasJ1, coronasJ2, duracion, IDArena, fecha);
 
@@ -1362,7 +1361,7 @@ bool agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador
 /// @param fecha Nueva fecha
 /// @return true si se modifica correctamente, false si hay un error (batalla no encontrada o datos inválidos)
 bool modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
-    
+
     // check if data is valid
     if (idBatalla < 0 || idJugador1 < 0 || idJugador2 < 0 || idMazo1 < 0 || idMazo2 < 0 || ganador < 0 || coronasJ1 < 0 || coronasJ2 < 0 || duracion < 0 || IDArena < 0 || fecha == ""){
         return false;
@@ -1406,7 +1405,7 @@ bool eliminarBatalla(Batalla*& head, int idBatalla){
     if (idBatalla < 0){
         return false;
     }
-    
+
     // if list empty
     if (head == NULL){
         return false;

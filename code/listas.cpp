@@ -412,7 +412,7 @@ bool eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
 
     // if list empty
     if (mazo->listaCartas == NULL){
-        return;
+        return false;
     }
 
     // if its not empty
@@ -1122,7 +1122,7 @@ bool eliminarArena(Arena*& head, int idArena){
 
     // if list empty
     if (head == NULL){
-        return;
+        return false;
     }
 
     // if its not empty

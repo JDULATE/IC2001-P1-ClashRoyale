@@ -334,7 +334,6 @@ bool eliminarMazo(Mazo*& head, int idMazo){
 /// @brief Cuenta la cantidad de cartas en un mazo (máximo 8)
 /// @param mazo Referencia al mazo
 /// @return Cantidad de cartas en el mazo
-// count cartas in a mazo to make sure we dont go over 8
 int contarCartaEnMazo(Mazo*& mazo){
     // if empty, we have none
     if (mazo->listaCartas == NULL){
@@ -354,36 +353,10 @@ int contarCartaEnMazo(Mazo*& mazo){
     return counter;
 }
 
-/// @brief Agrega una carta a un mazo (máximo 8)
-/// @param mazo Referencia al mazo
-/// @param carta Referencia a la carta a agregar
-// add cards to a deck, as long as we dont have 8 or more
-void agregarCartaAMazo(Mazo*& mazo, Carta*& carta){
-    // create new node
-    ListaCartas* newCarta = new ListaCartas(carta);
-
-    // if empty we can add without having to check how many there are
-    if (mazo->listaCartas == NULL){
-        mazo->listaCartas = newCarta;
-        return;
-    }
-
-    // if not empty, check how many there are, if its equal to 8, get out
-    if (contarCartaEnMazo(mazo) >= 8){
-        return;
-    }
-
-    // if it passed the check we can go ahead and add it
-    newCarta->proximo = mazo->listaCartas;
-    mazo->listaCartas = newCarta;
-    return;
-}
-
 /// @brief Busca una carta en un mazo
 /// @param mazo Referencia al mazo
 /// @param carta Referencia a la carta a buscar
 /// @return Puntero al nodo de carta en el mazo o NULL si no existe
-// look to see if we have a card in a deck
 ListaCartas* buscarCartaEnMazo(Mazo*& mazo, Carta*& carta){
 
     // check if list empty
@@ -405,11 +378,37 @@ ListaCartas* buscarCartaEnMazo(Mazo*& mazo, Carta*& carta){
     return NULL;
 }
 
+/// @brief Agrega una carta a un mazo (máximo 8)
+/// @param mazo Referencia al mazo
+/// @param carta Referencia a la carta a agregar
+/// @return true si se agrega correctamente, false si hay un error (mazo lleno o carta ya en mazo)
+bool agregarCartaAMazo(Mazo*& mazo, Carta*& carta){
+
+    // check how many cards there are if its equal to 8 we cant add more, also check if the card is already in the mazo
+    if (contarCartaEnMazo(mazo) >= 8 || buscarCartaEnMazo(mazo, carta) != NULL){
+        return false;
+    }
+
+    // create new node
+    ListaCartas* newCarta = new ListaCartas(carta);
+
+    // if empty we can add without having to check how many there are
+    if (mazo->listaCartas == NULL){
+        mazo->listaCartas = newCarta;
+        return true;
+    }
+
+    // if it passed the check we can go ahead and add it
+    newCarta->proximo = mazo->listaCartas;
+    mazo->listaCartas = newCarta;
+    return true;
+}
+
 /// @brief Elimina una carta de un mazo
 /// @param mazo Referencia al mazo
 /// @param carta Referencia a la carta a eliminar
-// delete a card from a deck but not the card itself
-void eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
+/// @return true si se elimina correctamente, false si no se encuentra
+bool eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
 
     // if list empty
     if (mazo->listaCartas == NULL){
@@ -423,7 +422,7 @@ void eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
         ListaCartas* toDelete = mazo->listaCartas;
         mazo->listaCartas = toDelete->proximo;
         delete toDelete;
-        return;
+        return true;
     }
 
     // if it wasnt the head, check the list
@@ -435,7 +434,7 @@ void eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
 
     // not found in listss
     if (temp == NULL || temp->proximo == NULL){
-        return;
+        return false;
     }
 
     // if found
@@ -443,7 +442,7 @@ void eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
 
     temp->proximo = temp->proximo->proximo;
     delete toDelete;
-    return;
+    return true;
 }
 
 // ===

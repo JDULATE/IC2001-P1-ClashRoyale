@@ -22,10 +22,10 @@ FUNCIONES DE MAZOS
 */
 
 // CRUD - Mazos (lista simplemente enlazada)
-bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
+bool crearMazo(Mazo*& head, Jugador*& jugador, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
 Mazo* buscarMazo(Mazo*& head, int idMazo);
 bool modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
-bool eliminarMazo(Mazo*& head, int idMazo);
+bool eliminarMazo(Mazo*& head, Jugador*& jugador, int idMazo);
 
 // Cartas en Mazos (lista anidada)
 int contarCartaEnMazo(Mazo*& mazo);

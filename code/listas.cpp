@@ -169,6 +169,90 @@ FUNCIONES DE MAZOS
 =======================
 */
 
+/// @brief [DO NOT USE] Agrega un mazo a un jugador
+/// @param jugador Referencia al jugador
+/// @param mazo Referencia al mazo a agregar
+/// @return true si se agrega correctamente, false si hay un error
+bool agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
+
+    MazosJugador* nuevoMazo = new MazosJugador(mazo);
+
+    if (jugador->mazos == NULL){
+        jugador->mazos = nuevoMazo;
+        return true;
+    }
+
+    nuevoMazo->proximo = jugador->mazos;
+    jugador->mazos = nuevoMazo;
+    return true;
+}
+
+/// @brief [DO NOT USE] Busca un mazo de un jugador
+/// @param jugador Referencia al jugador
+/// @param mazo Referencia al mazo a buscar
+/// @return Puntero al nodo del mazo del jugador o NULL si no existe
+MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo){
+
+    // check if list empty
+    if (jugador->mazos == NULL){
+        return NULL;
+    }
+
+    // if list not empty
+    MazosJugador* temp = jugador->mazos;
+
+    while(temp != NULL){
+        if (temp->mazos->idMazo = mazo->idMazo){
+            return temp;
+        }
+        temp = temp->proximo;
+    }
+
+    // if not found
+    return NULL;
+}
+
+/// @brief [DO NOT USE] Elimina un mazo de un jugador
+/// @param jugador Referencia al jugador
+/// @param mazo Referencia al mazo a eliminar
+/// @return true si se elimina correctamente, false si no se encuentra
+bool eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
+
+    // if list empty
+    if (jugador->mazos == NULL){
+        return false;
+    }
+
+    // if its not empty
+
+    // check if we need to delete the head
+    if (jugador->mazos->mazos->idMazo == mazo->idMazo){
+        MazosJugador* toDelete = jugador->mazos;
+        jugador->mazos = toDelete->proximo;
+        delete toDelete;
+        return true;
+    }
+
+    // if it wasnt the head, check the list
+    MazosJugador* temp = jugador->mazos;
+
+    while (temp != NULL && temp->proximo != NULL && temp->proximo->mazos->idMazo != mazo->idMazo){
+        temp = temp->proximo;
+    }
+
+    // not found in list
+    if (temp == NULL || temp->proximo == NULL){
+        return false;
+    }
+
+    // if found
+    MazosJugador* toDelete = temp->proximo;
+
+    temp->proximo = temp->proximo->proximo;
+    delete toDelete;
+    return true;
+}
+
 /// @brief Busca un mazo por su ID
 /// @param head Puntero al inicio de la lista
 /// @param idMazo ID del mazo a buscar
@@ -206,7 +290,7 @@ Mazo* buscarMazo(Mazo*& head, int idMazo){
 /// @param tipoMazo Tipo del mazo
 /// @param idJugador ID del jugador propietario
 /// @return true si se crea correctamente, false si hay un error
-bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
+bool crearMazo(Mazo*& head, Jugador*& jugador, int idMazo, string nombreMazo, string tipoMazo, int idJugador){
 
     // check if data is valid
     if (idMazo < 0 || nombreMazo == "" || tipoMazo == "" || idJugador < 0){
@@ -224,6 +308,7 @@ bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int 
     // if list was empty
     if (head == NULL){
         head = nuevoMazo;
+        agregarMazoAJugador(jugador, nuevoMazo);
         return true;
     }
 
@@ -235,6 +320,7 @@ bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int 
     }
 
     temp->proximo = nuevoMazo;
+    agregarMazoAJugador(jugador, nuevoMazo);
     return true;
 }
 
@@ -266,7 +352,6 @@ bool modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, 
     }
 
     // reset everything, if you dont want it changed, just pass what u already had
-    mazo->idJugador = idJugador;
     mazo->nombreMazo = nombreMazo;
     mazo->tipoMazo = tipoMazo;
 
@@ -277,7 +362,7 @@ bool modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, 
 /// @param head Puntero al inicio de la lista
 /// @param idMazo ID del mazo a eliminar
 /// @return true si se elimina correctamente, false si hay un error (mazo no existe o tiene cartas)
-bool eliminarMazo(Mazo*& head, int idMazo){
+bool eliminarMazo(Mazo*& head, Jugador*& jugador, int idMazo){
 
     // check if ID is valid
     if (idMazo < 0){
@@ -301,6 +386,7 @@ bool eliminarMazo(Mazo*& head, int idMazo){
         }
 
         head = toDelete->proximo;
+        eliminarMazoAJugador(jugador, toDelete);
         delete toDelete;
         return true;
     }
@@ -325,6 +411,7 @@ bool eliminarMazo(Mazo*& head, int idMazo){
     }
 
     temp->proximo = temp->proximo->proximo;
+    eliminarMazoAJugador(jugador, toDelete);
     delete toDelete;
     return true;
 }
@@ -439,92 +526,6 @@ bool eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
 
     // if found
     ListaCartas* toDelete = temp->proximo;
-
-    temp->proximo = temp->proximo->proximo;
-    delete toDelete;
-    return true;
-}
-
-// ===
-
-/// @brief Agrega un mazo a un jugador
-/// @param jugador Referencia al jugador
-/// @param mazo Referencia al mazo a agregar
-/// @return true si se agrega correctamente, false si hay un error
-bool agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
-
-    MazosJugador* nuevoMazo = new MazosJugador(mazo);
-
-    if (jugador->mazos == NULL){
-        jugador->mazos = nuevoMazo;
-        return true;
-    }
-
-    nuevoMazo->proximo = jugador->mazos;
-    jugador->mazos = nuevoMazo;
-    return true;
-}
-
-/// @brief Busca un mazo de un jugador
-/// @param jugador Referencia al jugador
-/// @param mazo Referencia al mazo a buscar
-/// @return Puntero al nodo del mazo del jugador o NULL si no existe
-MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo){
-
-    // check if list empty
-    if (jugador->mazos == NULL){
-        return NULL;
-    }
-
-    // if list not empty
-    MazosJugador* temp = jugador->mazos;
-
-    while(temp != NULL){
-        if (temp->mazos->idMazo = mazo->idMazo){
-            return temp;
-        }
-        temp = temp->proximo;
-    }
-
-    // if not found
-    return NULL;
-}
-
-/// @brief Elimina un mazo de un jugador
-/// @param jugador Referencia al jugador
-/// @param mazo Referencia al mazo a eliminar
-/// @return true si se elimina correctamente, false si no se encuentra
-bool eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
-
-    // if list empty
-    if (jugador->mazos == NULL){
-        return false;
-    }
-
-    // if its not empty
-
-    // check if we need to delete the head
-    if (jugador->mazos->mazos->idMazo == mazo->idMazo){
-        MazosJugador* toDelete = jugador->mazos;
-        jugador->mazos = toDelete->proximo;
-        delete toDelete;
-        return true;
-    }
-
-    // if it wasnt the head, check the list
-    MazosJugador* temp = jugador->mazos;
-
-    while (temp != NULL && temp->proximo != NULL && temp->proximo->mazos->idMazo != mazo->idMazo){
-        temp = temp->proximo;
-    }
-
-    // not found in list
-    if (temp == NULL || temp->proximo == NULL){
-        return false;
-    }
-
-    // if found
-    MazosJugador* toDelete = temp->proximo;
 
     temp->proximo = temp->proximo->proximo;
     delete toDelete;
@@ -1195,11 +1196,16 @@ MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador){
 /// @brief Agrega un jugador a una arena
 /// @param clan Referencia a la arena
 /// @param jugador Referencia al jugador a agregar
-/// @return true si se agrega correctamente, false si hay un error (jugador ya en arena)
+/// @return true si se agrega correctamente, false si hay un error (jugador ya en arena o no cumple requisitos de trofeos)
 bool agregarJugadorAArena(Arena*& clan, Jugador*& jugador){
 
     // check if player is already in an arena
     if (jugador->idArena != 0){
+        return false;
+    }
+
+    // check if player has correct trophies to enter the arena
+    if (jugador->trofeos < clan->trofeosMin || jugador->trofeos > clan->trofeosMax){
         return false;
     }
 

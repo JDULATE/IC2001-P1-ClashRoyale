@@ -451,7 +451,6 @@ bool eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta){
 /// @param jugador Referencia al jugador
 /// @param mazo Referencia al mazo a agregar
 /// @return true si se agrega correctamente, false si hay un error
-
 bool agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo){
 
     MazosJugador* nuevoMazo = new MazosJugador(mazo);
@@ -1043,7 +1042,7 @@ Arena* buscarArena(Arena*& head, int idArena){
     return NULL;
 }
 
-/// @brief Crea una nueva arena
+/// @brief [DO NOT CREATE ARENAS WITH INDEX 0, THAT IS NO ARENA] Crea una nueva arena
 /// @param head Puntero al inicio de la lista
 /// @param idArena ID de la nueva arena
 /// @param nombreArena Nombre de la arena
@@ -1170,31 +1169,10 @@ bool eliminarArena(Arena*& head, int idArena){
 
 // ===
 
-/// @brief Agrega un jugador a una arena
-/// @param clan Referencia a la arena
-/// @param jugador Referencia al jugador a agregar
-// add player to arena
-// TODO: Update player's arena reference (jugador->idArena = clan->idArena)
-void agregarJugadorAArena(Arena*& clan, Jugador*& jugador){
-    MiembrosArena* newPlayer = new MiembrosArena(jugador);
-
-    // check if empty
-    if (clan->jugadores == NULL){
-        clan->jugadores = newPlayer;
-        return;
-    }
-
-    // if not empty, add to the beginning
-    newPlayer->proximo = clan->jugadores;
-    clan->jugadores = newPlayer;
-    return;
-}
-
 /// @brief Busca un jugador en una arena
 /// @param clan Referencia a la arena
 /// @param jugador Referencia al jugador a buscar
 /// @return Puntero al nodo del jugador en la arena o NULL si no existe
-// check if a player is in an arena
 MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador){
     // check if list empty
     if (clan->jugadores == NULL){
@@ -1215,15 +1193,41 @@ MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador){
     return NULL; 
 }
 
+/// @brief Agrega un jugador a una arena
+/// @param clan Referencia a la arena
+/// @param jugador Referencia al jugador a agregar
+/// @return true si se agrega correctamente, false si hay un error (jugador ya en arena)
+bool agregarJugadorAArena(Arena*& clan, Jugador*& jugador){
+
+    // check if player is already in an arena
+    if (jugador->idArena != 0){
+        return false;
+    }
+
+    MiembrosArena* newPlayer = new MiembrosArena(jugador);
+
+    // check if empty
+    if (clan->jugadores == NULL){
+        clan->jugadores = newPlayer;
+        jugador->idArena = clan->idArena;
+        return true;
+    }
+
+    // if not empty, add to the beginning
+    newPlayer->proximo = clan->jugadores;
+    clan->jugadores = newPlayer;
+    jugador->idArena = clan->idArena;
+    return true;
+}
+
 /// @brief Elimina un jugador de una arena
 /// @param clan Referencia a la arena
 /// @param jugador Referencia al jugador a eliminar
-// delete a player from an arena
-// TODO: Reset player's arena reference (jugador->idArena = -1)
-void eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador){
+/// @return true si se elimina correctamente, false si no se encuentra
+bool eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador){
     // if list empty
     if (clan->jugadores == NULL){
-        return;
+        return false;
     }
 
     // if its not empty
@@ -1233,7 +1237,8 @@ void eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador){
         MiembrosArena* toDelete = clan->jugadores;
         clan->jugadores = toDelete->proximo;
         delete toDelete;
-        return;
+        jugador->idArena = 0;
+        return true;
     }
 
     // if it wasnt the head, check the list
@@ -1245,7 +1250,7 @@ void eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador){
 
     // not found in list
     if (temp == NULL || temp->proximo == NULL){
-        return;
+        return false;
     }
 
     // if found
@@ -1253,7 +1258,8 @@ void eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador){
 
     temp->proximo = temp->proximo->proximo;
     delete toDelete;
-    return;
+    jugador->idArena = 0;
+    return true;
 }
 
 /* 
@@ -1262,51 +1268,16 @@ FUNCIONES DE BATALLA
 =======================
 */
 
-/// @brief Crea una nueva batalla circular
-/// @param head Puntero al inicio de la lista circular
-/// @param idBatalla ID de la nueva batalla
-/// @param idJugador1 ID del primer jugador
-/// @param idJugador2 ID del segundo jugador
-/// @param idMazo1 ID del mazo del primer jugador
-/// @param idMazo2 ID del mazo del segundo jugador
-/// @param ganador ID del ganador
-/// @param coronasJ1 Coronas del jugador 1
-/// @param coronasJ2 Coronas del jugador 2
-/// @param duracion Duración de la batalla en segundos
-/// @param IDArena ID de la arena donde se jugó
-/// @param fecha Fecha de la batalla
-// crear batalla y agregarla al final
-void agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
-    // create new battle
-    Batalla* newBattle = new Batalla(idBatalla, idJugador1, idJugador2, idMazo1, idMazo2, ganador, coronasJ1, coronasJ2, duracion, IDArena, fecha);
-
-    // if list empty
-    if (head == NULL){
-        head = newBattle;
-        head->proximo = head;
-        head->anterior = head;
-        return;
-    }
-
-    // if not empty, add to the end
-    Batalla* temp = head;
-    while (temp->proximo != head){
-        temp = temp->proximo;
-    }
-
-    temp->proximo = newBattle;
-    newBattle->anterior = temp;
-    newBattle->proximo = head;
-    head->anterior = newBattle;
-    return;
-}
-
-/// @brief Busca una batalla por su ID (circular)
+/// @brief Busca una batalla por su ID
 /// @param head Puntero al inicio de la lista circular
 /// @param idBatalla ID de la batalla a buscar
 /// @return Puntero a la batalla encontrada o NULL si no existe
-// look for a battle
 Batalla* buscarBatalla(Batalla*& head, int idBatalla){
+
+    if (idBatalla < 0){
+        return NULL;
+    }
+
     // check if list empty
     if (head == NULL){
         return NULL;
@@ -1326,7 +1297,57 @@ Batalla* buscarBatalla(Batalla*& head, int idBatalla){
     return NULL;
 }
 
-/// @brief Modifica los valores de una batalla
+/// @brief [CHECK MAZOS, PLAYERS & ARENA BEFOREHAND] Crea una nueva batalla circular
+/// @param head Puntero al inicio de la lista circular
+/// @param idBatalla ID de la nueva batalla
+/// @param idJugador1 ID del primer jugador
+/// @param idJugador2 ID del segundo jugador
+/// @param idMazo1 ID del mazo del primer jugador
+/// @param idMazo2 ID del mazo del segundo jugador
+/// @param ganador ID del ganador
+/// @param coronasJ1 Coronas del jugador 1
+/// @param coronasJ2 Coronas del jugador 2
+/// @param duracion Duración de la batalla en segundos
+/// @param IDArena ID de la arena donde se jugó
+/// @param fecha Fecha de la batalla
+/// @return true si se crea correctamente, false si hay un error (ID no único o datos inválidos)
+bool agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
+    
+    // check if data is valid
+    if (idBatalla < 0 || idJugador1 < 0 || idJugador2 < 0 || idMazo1 < 0 || idMazo2 < 0 || ganador < 0 || coronasJ1 < 0 || coronasJ2 < 0 || duracion < 0 || IDArena < 0 || fecha == ""){
+        return false;
+    }
+
+    // check if ID is unique
+    if (buscarBatalla(head, idBatalla) != NULL){
+        return false;
+    }
+    
+    // create new battle
+    Batalla* newBattle = new Batalla(idBatalla, idJugador1, idJugador2, idMazo1, idMazo2, ganador, coronasJ1, coronasJ2, duracion, IDArena, fecha);
+
+    // if list empty
+    if (head == NULL){
+        head = newBattle;
+        head->proximo = head;
+        head->anterior = head;
+        return true;
+    }
+
+    // if not empty, add to the end
+    Batalla* temp = head;
+    while (temp->proximo != head){
+        temp = temp->proximo;
+    }
+
+    temp->proximo = newBattle;
+    newBattle->anterior = temp;
+    newBattle->proximo = head;
+    head->anterior = newBattle;
+    return true;
+}
+
+/// @brief [CHECK MAZOS, PLAYERS & ARENA BEFOREHAND] Modifica los valores de una batalla
 /// @param head Puntero al inicio de la lista
 /// @param idBatalla ID de la batalla a modificar
 /// @param idJugador1 Nuevo ID del primer jugador
@@ -1339,11 +1360,17 @@ Batalla* buscarBatalla(Batalla*& head, int idBatalla){
 /// @param duracion Nueva duración
 /// @param IDArena Nuevo ID de arena
 /// @param fecha Nueva fecha
-// changes a battle
-void modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
+/// @return true si se modifica correctamente, false si hay un error (batalla no encontrada o datos inválidos)
+bool modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
+    
+    // check if data is valid
+    if (idBatalla < 0 || idJugador1 < 0 || idJugador2 < 0 || idMazo1 < 0 || idMazo2 < 0 || ganador < 0 || coronasJ1 < 0 || coronasJ2 < 0 || duracion < 0 || IDArena < 0 || fecha == ""){
+        return false;
+    }
+
     // if list empty
     if (head == NULL){
-        return;
+        return false;
     }
 
     // look for battle
@@ -1351,7 +1378,7 @@ void modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugad
 
     // if battle not found
     if (battle == NULL){
-        return;
+        return false;
     }
 
     // reset everything, if you dont want it changed, just pass what u already had
@@ -1366,17 +1393,23 @@ void modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugad
     battle->idArena = IDArena;
     battle->fecha = fecha;
 
-    return;
+    return true;
 }
 
 /// @brief Elimina una batalla de la lista circular
 /// @param head Puntero al inicio de la lista circular
 /// @param idBatalla ID de la batalla a eliminar
-// delete a battle
-void eliminarBatalla(Batalla*& head, int idBatalla){
+/// @return true si se elimina correctamente, false si hay un error (batalla no encontrada)
+bool eliminarBatalla(Batalla*& head, int idBatalla){
+
+    // check if ID is valid
+    if (idBatalla < 0){
+        return false;
+    }
+    
     // if list empty
     if (head == NULL){
-        return;
+        return false;
     }
 
     // if its not empty
@@ -1400,7 +1433,7 @@ void eliminarBatalla(Batalla*& head, int idBatalla){
         }
 
         delete toDelete;
-        return;
+        return true;
     }
 
     // if it wasnt the head, check the list
@@ -1412,7 +1445,7 @@ void eliminarBatalla(Batalla*& head, int idBatalla){
 
     // not found in list
     if (temp->proximo == head){
-        return;
+        return false;
     }
 
     // if found
@@ -1420,5 +1453,5 @@ void eliminarBatalla(Batalla*& head, int idBatalla){
     temp->proximo = temp->proximo->proximo;
     temp->proximo->anterior = temp;
     delete toDelete;
-    return;
+    return true;
 }

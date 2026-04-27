@@ -89,9 +89,9 @@ bool eliminarArena(Arena*& head, int idArena);
 
 // CRUD de nodo en MiembrosArena
 // Agregar jugadores a arenas
-void agregarJugadorAArena(Arena*& clan, Jugador*& jugador);
+bool agregarJugadorAArena(Arena*& clan, Jugador*& jugador);
 MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador);
-void eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador);
+bool eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador);
 
 /* 
 =======================
@@ -99,9 +99,9 @@ FUNCIONES DE BATALLA
 =======================
 */
 
-void agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
-void modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
+bool agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
+bool modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
 Batalla* buscarBatalla(Batalla*& head, int idBatalla);
-void eliminarBatalla(Batalla*& head, int idBatalla);
+bool eliminarBatalla(Batalla*& head, int idBatalla);
 
 #endif

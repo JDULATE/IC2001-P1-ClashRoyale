@@ -31,35 +31,6 @@ struct Carta{
     }
 };
 
-/* JUGADOR
-- Lista doble ordenada (por nombre)
-- Pertenece a un clan y a una arena, tiene multiples mazos y participa en distintas batllas
-*/
-struct Jugador{
-    int idJugador;
-
-    string nombreUsuario;
-
-    int nivelRey;
-    int trofeos;
-    int idArena;
-    int idClan;
-
-    Jugador* proximo;
-    Jugador* anterior;
-
-    Jugador(int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
-        this->idJugador = idJugador;
-        this->nombreUsuario = nombreUsuario;
-        this->nivelRey = nivelRey;
-        this->trofeos = trofeos;
-        this->idArena = idArena;
-        this->idClan = idClan;
-        this->proximo = NULL;
-        this->anterior = NULL;
-    }
-};
-
 /* LISTACARTAS
 - Lista simple
 - Sublista para guardar cartas de un mazo
@@ -113,6 +84,37 @@ struct MazosJugador{
     MazosJugador(Mazo* mazo){
         this->mazos = mazo;
         this->proximo = NULL;
+    }
+};
+
+/* JUGADOR
+- Lista doble ordenada (por nombre)
+- Pertenece a un clan y a una arena, tiene multiples mazos y participa en distintas batllas
+*/
+struct Jugador{
+    int idJugador;
+
+    string nombreUsuario;
+
+    int nivelRey;
+    int trofeos;
+    int idArena;
+    int idClan;
+
+    MazosJugador* mazos;
+
+    Jugador* proximo;
+    Jugador* anterior;
+
+    Jugador(int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
+        this->idJugador = idJugador;
+        this->nombreUsuario = nombreUsuario;
+        this->nivelRey = nivelRey;
+        this->trofeos = trofeos;
+        this->idArena = idArena;
+        this->idClan = idClan;
+        this->proximo = NULL;
+        this->anterior = NULL;
     }
 };
 

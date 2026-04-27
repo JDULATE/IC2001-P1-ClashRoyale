@@ -234,7 +234,7 @@ struct Batalla{
 
     Batalla(int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha){
         this->idBatalla = idBatalla;
-        this->idArena = idArena;
+        this->idArena = IDArena;
         this->idJugador1 = idJugador1;
         this->idJugador2 = idJugador2;
         this->ganador = ganador;

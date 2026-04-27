@@ -9,8 +9,7 @@ FUNCIONES DE CARTAS
 =======================
 */
 
-// CRUD de nodo en lista "Cartas"
-// Crear cartas
+// CRUD - Cartas (lista simplemente enlazada)
 bool agregarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
 Carta* buscarCarta(Carta*& head, int idCarta);
 bool modificarCarta(Carta*& head, int idCarta, string nombre, string rareza, string tipo, int costoElixir, int dannoBase, int vidaBase);
@@ -22,22 +21,19 @@ FUNCIONES DE MAZOS
 =======================
 */
 
-// CRUD de nodo en "Mazo"
-// Crear mazos
+// CRUD - Mazos (lista simplemente enlazada)
 bool crearMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
 Mazo* buscarMazo(Mazo*& head, int idMazo);
 bool modificarMazo(Mazo*& head, int idMazo, string nombreMazo, string tipoMazo, int idJugador);
 bool eliminarMazo(Mazo*& head, int idMazo);
 
-// CRUD de nodo en "ListaCartas"
-// Agregar cartas a un mazo
+// Cartas en Mazos (lista anidada)
 int contarCartaEnMazo(Mazo*& mazo);
 bool agregarCartaAMazo(Mazo*& mazo, Carta*& carta);
 ListaCartas* buscarCartaEnMazo(Mazo*& mazo, Carta*& carta);
 bool eliminarCartaDeMazo(Mazo*& mazo, Carta*& carta);
 
-// CRUD de nodo en "MazosJugador"
-// Asignarle mazos a jugadores
+// Mazos de Jugadores (lista anidada)
 bool agregarMazoAJugador(Jugador*& jugador, Mazo*& mazo);
 MazosJugador* buscarMazoDeJugador(Jugador*& jugador, Mazo*& mazo);
 bool eliminarMazoAJugador(Jugador*& jugador, Mazo*& mazo);
@@ -48,8 +44,7 @@ FUNCIONES DE JUGADORES
 =======================
 */
 
-// CRUD de nodo en "Jugador"
-// Crear jugadores
+// CRUD - Jugadores (lista doblemente enlazada ordenada)
 bool agregarJugador(Jugador*& head, Jugador*& tail,  int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
 Jugador* buscarJugador(Jugador*& head, int idJugador);
 bool modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
@@ -61,15 +56,13 @@ FUNCIONES DE CLANES
 =======================
 */
 
-// CRUD de nodo en "Clan"
-// Crear clanes
+// CRUD - Clanes (lista circular simplemente enlazada)
 bool crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
 bool modificarClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
 Clan* buscarClan(Clan*& head, int idClan);
 bool eliminarClan(Clan*& head, int idClan);
 
-// CRUD de nodo en ListaJugadores
-// Aregar jugadores a un clan
+// Jugadores en Clanes (lista anidada)
 bool agregarJugadorAClan(Clan*& clan, Jugador*& jugador);
 ListaJugadores* buscarJugadorEnClan(Clan*& clan, Jugador*& jugador);
 bool eliminarJugadorDeClan(Clan*& clan, Jugador*& jugador);
@@ -80,15 +73,13 @@ FUNCIONES DE ARENAS
 =======================
 */
 
-// CRUD de nodo en Arena
-// Crear arenas
+// CRUD - Arenas (lista simplemente enlazada)
 bool agregarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax);
 bool modificarArena(Arena*& head, int idArena, string nombreArena, int trofeosMin, int trofeosMax);
 Arena* buscarArena(Arena*& head, int idArena);
 bool eliminarArena(Arena*& head, int idArena);
 
-// CRUD de nodo en MiembrosArena
-// Agregar jugadores a arenas
+// Jugadores en Arenas (lista anidada)
 bool agregarJugadorAArena(Arena*& clan, Jugador*& jugador);
 MiembrosArena* buscarJugadorEnArena(Arena*& clan, Jugador*& jugador);
 bool eliminarJugadorDeArena(Arena*& clan, Jugador*& jugador);
@@ -99,6 +90,7 @@ FUNCIONES DE BATALLA
 =======================
 */
 
+// CRUD - Batallas (lista circular doblemente enlazada)
 bool agregarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
 bool modificarBatalla(Batalla*& head, int idBatalla, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int ganador, int coronasJ1, int coronasJ2, int duracion, int IDArena, string fecha);
 Batalla* buscarBatalla(Batalla*& head, int idBatalla);

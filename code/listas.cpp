@@ -1312,13 +1312,18 @@ Batalla* buscarBatalla(Batalla*& head, int idBatalla){
 /// @param idMazo2 ID del mazo del segundo jugador
 /// @param idArena ID de la arena
 /// @return true si todos los datos son válidos, false si hay algún error
-bool verificarDatosBatalla(Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int idArena){
+bool verificarDatosBatalla(Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, int idJugador1, int idJugador2, int idMazo1, int idMazo2, int coronasJ1, int coronasJ2, int idArena){
     
     // verificar que jugadores existen
     Jugador* j1 = buscarJugador(jugadores, idJugador1);
     Jugador* j2 = buscarJugador(jugadores, idJugador2);
     
     if (j1 == NULL || j2 == NULL){
+        return false;
+    }
+
+    // verificar que las coronas de los jugadores sean las correctas
+    if (coronasJ1 != j1->trofeos || coronasJ2 != j2->trofeos){
         return false;
     }
     
@@ -1372,7 +1377,7 @@ bool agregarBatalla(Batalla*& head, Jugador*& jugadores, Mazo*& mazos, Arena*& a
     }
 
     // check if data is valid
-    if (verificarDatosBatalla(jugadores, mazos, arenas, idJugador1, idJugador2, idMazo1, idMazo2, IDArena) == false){
+    if (verificarDatosBatalla(jugadores, mazos, arenas, idJugador1, idJugador2, idMazo1, idMazo2, coronasJ1, coronasJ2, IDArena) == false){
         return false;
     }
 
@@ -1428,7 +1433,7 @@ bool modificarBatalla(Batalla*& head, Jugador*& jugadores, Mazo*& mazos, Arena*&
     }
 
     // check if data is valid
-    if (verificarDatosBatalla(jugadores, mazos, arenas, idJugador1, idJugador2, idMazo1, idMazo2, IDArena) == false){
+    if (verificarDatosBatalla(jugadores, mazos, arenas, idJugador1, idJugador2, idMazo1, idMazo2, coronasJ1, coronasJ2, IDArena) == false){
         return false;
     }
 

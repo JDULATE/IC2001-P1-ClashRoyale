@@ -746,7 +746,6 @@ FUNCIONES DE CLANES
 /// @param head Puntero al inicio de la lista circular
 /// @param idClan ID del clan a buscar
 /// @return Puntero al clan encontrado o NULL si no existe
-// look for a clan
 Clan* buscarClan(Clan*& head, int idClan){
     // check if list empty
     if (head == NULL){
@@ -774,8 +773,19 @@ Clan* buscarClan(Clan*& head, int idClan){
 /// @param region Región del clan
 /// @param cantidadMiembros Cantidad de miembros del clan
 /// @param puntajeClan Puntaje del clan
-void crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan){
+/// @return true si se crea correctamente, false si hay un error (ID no único o datos inválidos)
+bool crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan){
     
+    // check if data is valid
+    if (idClan < 0 || nombreClan == "" || region == "" || cantidadMiembros < 0 || puntajeClan < 0){
+        return false;
+    }
+
+    // check if ID is unique
+    if (buscarClan(head, idClan) != NULL){
+        return false;
+    }
+
     //create new clan
     Clan* newClan = new Clan(idClan, nombreClan, region, cantidadMiembros, puntajeClan);
 
@@ -783,32 +793,38 @@ void crearClan(Clan*& head, int idClan, string nombreClan, string region, int ca
     if (head == NULL){
         head = newClan;
         head->proximo = head;
-        return;
+        return true;
     }
 
     // if not empty
     Clan* temp = head;
+
     while (temp->proximo != head){
         temp = temp->proximo;
     }
 
     temp->proximo = newClan;
     newClan->proximo = head;
-    return;
+    return true;
 }
 
-/// @brief Modifica los valores de un clan
+/// @brief Modifica los valores de un clan, if you dont want to change a value, just pass the same value again
 /// @param head Puntero al inicio de la lista
 /// @param idClan ID del clan a modificar
 /// @param nombreClan Nuevo nombre del clan
 /// @param region Nueva región del clan
 /// @param cantidadMiembros Nuevo número de miembros
 /// @param puntajeClan Nuevo puntaje del clan
-// change something in a clan
-void modificarClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan){
+/// @return true si se modifica correctamente, false si hay un error (clan no encontrado o datos inválidos)
+bool modificarClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan){
     // if list empty
     if (head == NULL){
-        return;
+        return false;
+    }
+
+        // check if data is valid
+    if (idClan < 0 || nombreClan == "" || region == "" || cantidadMiembros < 0 || puntajeClan < 0){
+        return false;
     }
 
     // look for clan
@@ -816,7 +832,7 @@ void modificarClan(Clan*& head, int idClan, string nombreClan, string region, in
 
     // if clan not found
     if (clan == NULL){
-        return;
+        return false;
     }
 
     // reset everything, if you dont want it changed, just pass what u already had
@@ -824,23 +840,34 @@ void modificarClan(Clan*& head, int idClan, string nombreClan, string region, in
     clan->region = region;
     clan->cantidadMiembros = cantidadMiembros;
     clan->puntajeClan = puntajeClan;
+    return true;
 }
 
 /// @brief Elimina un clan de la lista circular
 /// @param head Puntero al inicio de la lista circular
 /// @param idClan ID del clan a eliminar
-// delete clan
+/// @return true si se elimina correctamente, false si hay un error (clan no encontrado o tiene jugadores asignados)
 // TO DO: IF THERE ARE PLAYERS IN THE CLAN, DO NOT DELETE
-void eliminarClan(Clan*& head, int idClan){
+bool eliminarClan(Clan*& head, int idClan){
     // if list empty
     if (head == NULL){
-        return;
+        return false;
+    }
+
+    // check if ID is valid
+    if (idClan < 0){
+        return false;
     }
 
     // if its not empty
     // check if we need to delete the head
     if (head->idClan == idClan){
         Clan* toDelete = head;
+
+        // DO NOT DELETE IF THERE ARE STILL PLAYERS IN THE CLAN
+        if (toDelete->jugadores != NULL){
+            return false;
+        }
 
         // check if its the only node
         if (head->proximo == head){
@@ -857,7 +884,7 @@ void eliminarClan(Clan*& head, int idClan){
         }
 
         delete toDelete;
-        return;
+        return true;
     }
 
     // if it wasnt the head, check the list
@@ -869,14 +896,20 @@ void eliminarClan(Clan*& head, int idClan){
 
     // not found in list
     if (temp->proximo == head){
-        return;
+        return false;
     }
 
     // if found
     Clan* toDelete = temp->proximo;
+
+    // DO NOT DELETE IF THERE ARE STILL PLAYERS IN THE CLAN
+    if (toDelete->jugadores != NULL){
+        return false;
+    }
+
     temp->proximo = temp->proximo->proximo;
     delete toDelete;
-    return;
+    return true;
 }
 
 // ===

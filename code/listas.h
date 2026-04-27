@@ -63,10 +63,10 @@ FUNCIONES DE CLANES
 
 // CRUD de nodo en "Clan"
 // Crear clanes
-void crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
-void modificarClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
+bool crearClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
+bool modificarClan(Clan*& head, int idClan, string nombreClan, string region, int cantidadMiembros, int puntajeClan);
 Clan* buscarClan(Clan*& head, int idClan);
-void eliminarClan(Clan*& head, int idClan);
+bool eliminarClan(Clan*& head, int idClan);
 
 // CRUD de nodo en ListaJugadores
 // Aregar jugadores a un clan

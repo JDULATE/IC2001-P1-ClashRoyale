@@ -531,6 +531,8 @@ void reporteClanesConMiembros(Clan*& clanes) {
     } while (cl != clanes);
 }
 
+/// @brief Genera un reporte detallado de las arenas con sus jugadores
+/// @param arenas 
 void reporteArenasConJugadores(Arena*& arenas) {
     cout << "\nREPORTE DE ARENAS CON JUGADORES" << endl;
 

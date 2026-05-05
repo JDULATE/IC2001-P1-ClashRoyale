@@ -194,8 +194,7 @@ void menuMazos(Mazo*& mazos, Jugador*& jugadores, Carta*& cartas) {
     } while (op != 0);
 }
 
-void menuJugadores(Jugador*& jugadores, Jugador*& jugadoresTail,
-                   Arena*& arenas, Clan*& clanes) {
+void menuJugadores(Jugador*& jugadores, Jugador*& jugadoresTail, Arena*& arenas, Clan*& clanes) {
     int op;
     do {
         cout << "\n-- Jugadores --\n";
@@ -509,8 +508,7 @@ void menuBatallas(Batalla*& batallas, Jugador*& jugadores, Mazo*& mazos, Arena*&
 
 //menu mantenimiento
 
-void menuMantenimiento(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugador*& jugadoresTail,
-                       Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
+void menuMantenimiento(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugador*& jugadoresTail, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
     int op;
     do {
         cout << "\n--Que carta deseas modificar?--\n";
@@ -534,8 +532,7 @@ void menuMantenimiento(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugado
 
 // Menu de consultas
 
-void menuConsultas(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores,
-                   Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
+void menuConsultas(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
     int op;
     do {
         cout << "\n-- Consultas --\n";
@@ -578,8 +575,7 @@ void menuConsultas(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores,
 
 //Menu reportes
 
-void menuReportes(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores,
-                  Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
+void menuReportes(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
     int op;
     do {
         cout << "\n-- Reportes --\n";
@@ -611,8 +607,7 @@ void menuReportes(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores,
 
 //Menu principal
 
-void menuPrincipal(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugador*& jugadoresTail,
-                   Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
+void menuPrincipal(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugador*& jugadoresTail, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
     int op;
     bool datosQuemados = false;
     do {

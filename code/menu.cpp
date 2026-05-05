@@ -34,7 +34,6 @@ int leerOpcion(int min, int max) {
 }
 
 //submenu del mantenimiento siguiendo CRUD
-
 void menuCartas(Carta*& cartas) {
     int op;
     do {
@@ -102,6 +101,7 @@ void menuCartas(Carta*& cartas) {
     } while (op != 0);
 }
 
+// Menu de mazos
 void menuMazos(Mazo*& mazos, Jugador*& jugadores, Carta*& cartas) {
     int op;
     do {
@@ -194,6 +194,7 @@ void menuMazos(Mazo*& mazos, Jugador*& jugadores, Carta*& cartas) {
     } while (op != 0);
 }
 
+// Menu de jugadores
 void menuJugadores(Jugador*& jugadores, Jugador*& jugadoresTail, Arena*& arenas, Clan*& clanes) {
     int op;
     do {
@@ -266,6 +267,7 @@ void menuJugadores(Jugador*& jugadores, Jugador*& jugadoresTail, Arena*& arenas,
     } while (op != 0);
 }
 
+// Menu de clanes
 void menuClanes(Clan*& clanes, Jugador*& jugadores) {
     int op;
     do {
@@ -356,6 +358,7 @@ void menuClanes(Clan*& clanes, Jugador*& jugadores) {
     } while (op != 0);
 }
 
+// Menu de arenas
 void menuArenas(Arena*& arenas, Jugador*& jugadores) {
     int op;
     do {
@@ -444,6 +447,7 @@ void menuArenas(Arena*& arenas, Jugador*& jugadores) {
     } while (op != 0);
 }
 
+// Menu de batallas
 void menuBatallas(Batalla*& batallas, Jugador*& jugadores, Mazo*& mazos, Arena*& arenas) {
     int op;
     do {
@@ -506,8 +510,7 @@ void menuBatallas(Batalla*& batallas, Jugador*& jugadores, Mazo*& mazos, Arena*&
     } while (op != 0);
 }
 
-//menu mantenimiento
-
+//Menu de mantenimiento
 void menuMantenimiento(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugador*& jugadoresTail, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
     int op;
     do {
@@ -531,7 +534,6 @@ void menuMantenimiento(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugado
 }
 
 // Menu de consultas
-
 void menuConsultas(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
     int op;
     do {
@@ -573,8 +575,7 @@ void menuConsultas(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Clan*& cla
     } while (op != 0);
 }
 
-//Menu reportes
-
+//Menu de los reportes
 void menuReportes(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
     int op;
     do {
@@ -605,8 +606,7 @@ void menuReportes(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Clan*& clan
     } while (op != 0);
 }
 
-//Menu principal
-
+// Menu principal
 void menuPrincipal(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugador*& jugadoresTail, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
     int op;
     bool datosQuemados = false;

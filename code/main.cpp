@@ -4,6 +4,16 @@
 #include "menu.h"
 #include <iostream>
  
+/* INTEGRANTES: 
+
+DANIEL RAMOS GUERRERO
+JORGE DANIEL ULATE MORA
+
+FECHA DE INICIO: 14 DE ABRIL, 2026
+FECHA DE ÚLTIMA MODIFICACIÓN: 5 DE MAYO, 2026
+
+*/
+
 int main() {
     Carta*   cartas   = NULL;
     Mazo*    mazos    = NULL;
@@ -13,7 +23,6 @@ int main() {
     Arena*   arenas   = NULL;
     Batalla* batallas = NULL;
  
-    cargarDatosIniciales(cartas, mazos, jugadores, jugadoresTail, clanes, arenas, batallas);
     menuPrincipal(cartas, mazos, jugadores, jugadoresTail, clanes, arenas, batallas);
  
     return 0;

@@ -6,7 +6,10 @@
 
 using namespace std;
 
-// Declaraciones adelantadas de helpers
+/*
+Declaraciones adelantadas de helpers
+*/
+
 int    contarJugadoresArena(Arena* arena);
 int    contarMiembrosClan(Clan* clan);
 int    contarVictorias(Batalla* batallas, int idJugador);
@@ -14,8 +17,13 @@ int    contarUsosCarta(Mazo* mazos, int idCarta);
 string nombreJugador(Jugador* jugadores, int idJugador);
 string nombreMazo(Mazo* mazos, int idMazo);
 
-// Helpers (me ayudan para las estadisticas y los datos)
+/*
+Helpers (me ayudan para las estadisticas y los datos)
+*/
 
+/// @brief Cuenta la cantidad de jugadores que hay en una arena
+/// @param arena Puntero al arena especifico
+/// @return cantidad de jugadores que hay en un arena
 int contarJugadoresArena(Arena* arena) {
     int n = 0;
     MiembrosArena* temp = arena->jugadores;
@@ -23,6 +31,9 @@ int contarJugadoresArena(Arena* arena) {
     return n;
 }
 
+/// @brief Cuenta la cantidad de jugadores que hay en un clan
+/// @param clan Puntero al clan especifico
+/// @return cantidad de jugadores que hay en un clan
 int contarMiembrosClan(Clan* clan) {
     int n = 0;
     ListaJugadores* temp = clan->jugadores;
@@ -30,6 +41,10 @@ int contarMiembrosClan(Clan* clan) {
     return n;
 }
 
+/// @brief Cuenta la cantidad de victorias de un jugador
+/// @param batallas Puntero al inicio de la lista de batallas
+/// @param idJugador ID del jugador del que se quieren contar las victorias
+/// @return cantidad de victorias del jugador
 int contarVictorias(Batalla* batallas, int idJugador) {
     if (batallas == NULL) return 0;
     int n = 0;
@@ -41,6 +56,10 @@ int contarVictorias(Batalla* batallas, int idJugador) {
     return n;
 }
 
+/// @brief Cuenta la cantidad de veces que una carta aparece en los mazos
+/// @param mazos Puntero al inicio de la lista de mazos
+/// @param idCarta ID de la carta que se quiere contar
+/// @return cantidad de veces que la carta aparece en los mazos
 int contarUsosCarta(Mazo* mazos, int idCarta) {
     int n = 0;
     Mazo* m = mazos;
@@ -55,20 +74,33 @@ int contarUsosCarta(Mazo* mazos, int idCarta) {
     return n;
 }
 
+/// @brief Obtiene el nombre de un jugador por su ID
+/// @param jugadores Puntero al inicio de la lista de jugadores
+/// @param idJugador ID del jugador del que se quiere obtener el nombre
+/// @return nombre del jugador o "?" si no se encuentra
 string nombreJugador(Jugador* jugadores, int idJugador) {
     Jugador* j = buscarJugador(jugadores, idJugador);
     if (j == NULL) return "?";
     return j->nombreUsuario;
 }
 
+/// @brief Obtiene el nombre de un mazo por su ID
+/// @param mazos Puntero al inicio de la lista de mazos
+/// @param idMazo ID del mazo del que se quiere obtener el nombre
+/// @return nombre del mazo o "?" si no se encuentra
 string nombreMazo(Mazo* mazos, int idMazo) {
     Mazo* m = buscarMazo(mazos, idMazo);
     if (m == NULL) return "?";
     return m->nombreMazo;
 }
 
-//Estadisticas
+/*
+Estadisticas
+*/
 
+/// @brief Calcula el total de elixir en un mazo
+/// @param mazo Puntero al mazo del que se quiere calcular el total de elixir
+/// @return total de elixir en el mazo
 int calcularElixirTotal(Mazo*& mazo) {
     int total = 0;
     ListaCartas* temp = mazo->listaCartas;
@@ -79,6 +111,9 @@ int calcularElixirTotal(Mazo*& mazo) {
     return total;
 }
 
+/// @brief Calcula el promedio de elixir en un mazo
+/// @param mazo Puntero al mazo del que se quiere calcular el promedio de elixir
+/// @return promedio de elixir en el mazo
 float calcularElixirPromedio(Mazo*& mazo) {
     int n = contarCartaEnMazo(mazo);
     if (n == 0) return 0.0f;
@@ -86,8 +121,14 @@ float calcularElixirPromedio(Mazo*& mazo) {
     return static_cast<float>(calcularElixirTotal(mazo)) / n;
 }
 
-// Consultas
+/*
+Consultas
+*/
 
+/// @brief Obtiene la carta más utilizada en los mazos
+/// @param mazos Puntero al inicio de la lista de mazos
+/// @param cartas Puntero al inicio de la lista de cartas
+/// @return puntero a la carta más utilizada o NULL si no hay cartas registradas
 Carta* consultaCartaMasUtilizada(Mazo*& mazos, Carta*& cartas) {
     Carta* masUsada = NULL;
     int maxUsos = 0;
@@ -113,6 +154,9 @@ Carta* consultaCartaMasUtilizada(Mazo*& mazos, Carta*& cartas) {
     return masUsada;
 }
 
+/// @brief Obtiene el jugador con más trofeos
+/// @param jugadores Puntero al inicio de la lista de jugadores
+/// @return puntero al jugador con más trofeos o NULL si no hay jugadores registrados
 Jugador* consultaJugadorMasTrofeos(Jugador*& jugadores) {
     Jugador* mejor = NULL;
     Jugador* temp = jugadores;
@@ -132,6 +176,9 @@ Jugador* consultaJugadorMasTrofeos(Jugador*& jugadores) {
     return mejor;
 }
 
+/// @brief Obtiene el clan con más miembros
+/// @param clanes Puntero al inicio de la lista de clanes
+/// @return puntero al clan con más miembros o NULL si no hay clanes registrados
 Clan* consultaClanMasMiembros(Clan*& clanes) {
     Clan* mejor = NULL;
     int maxMiembros = -1;
@@ -159,6 +206,9 @@ Clan* consultaClanMasMiembros(Clan*& clanes) {
     return mejor;
 }
 
+/// @brief Obtiene el mazo con menor promedio de elixir
+/// @param mazos Puntero al inicio de la lista de mazos
+/// @return puntero al mazo con menor promedio de elixir o NULL si no hay mazos registrados
 Mazo* consultaMazoMenorElixir(Mazo*& mazos) {
     Mazo* mejor = NULL;
     float menorPromedio = -1.0f;
@@ -183,6 +233,9 @@ Mazo* consultaMazoMenorElixir(Mazo*& mazos) {
     return mejor;
 }
 
+/// @brief Obtiene la arena con más jugadores
+/// @param arenas Puntero al inicio de la lista de arenas
+/// @return puntero a la arena con más jugadores o NULL si no hay arenas registradas
 Arena* consultaArenaMasJugadores(Arena*& arenas) {
     Arena* mejor = NULL;
     int maxJugadores = -1;
@@ -207,6 +260,10 @@ Arena* consultaArenaMasJugadores(Arena*& arenas) {
     return mejor;
 }
 
+/// @brief Obtiene el jugador con más batallas ganadas
+/// @param batallas Puntero al inicio de la lista de batallas
+/// @param jugadores Puntero al inicio de la lista de jugadores
+/// @return puntero al jugador con más batallas ganadas o NULL si no hay jugadores registrados
 Jugador* consultaJugadorMasBatallas(Batalla*& batallas, Jugador*& jugadores) {
     Jugador* mejor = NULL;
     int maxVictorias = -1;
@@ -231,6 +288,11 @@ Jugador* consultaJugadorMasBatallas(Batalla*& batallas, Jugador*& jugadores) {
     return mejor;
 }
 
+/// @brief Obtiene las batallas que se han jugado en una arena específica
+/// @param batallas Puntero al inicio de la lista de batallas
+/// @param jugadores Puntero al inicio de la lista de jugadores
+/// @param mazos Puntero al inicio de la lista de mazos
+/// @param idArena ID de la arena
 void consultaBatallasPorArena(Batalla*& batallas, Jugador*& jugadores, Mazo*& mazos, int idArena) {
     cout << "\n=== Batallas en arena ID " << idArena << " ===" << endl;
 
@@ -257,6 +319,9 @@ void consultaBatallasPorArena(Batalla*& batallas, Jugador*& jugadores, Mazo*& ma
         cout << "No se encontraron batallas para esa arena." << endl;
 }
 
+/// @brief Obtiene los jugadores de un clan específico
+/// @param clanes Puntero al inicio de la lista de clanes
+/// @param idClan ID del clan
 void consultaJugadoresPorClan(Clan*& clanes, int idClan) {
     cout << "\n=== Jugadores del clan ID " << idClan << " ===" << endl;
 
@@ -273,12 +338,13 @@ void consultaJugadoresPorClan(Clan*& clanes, int idClan) {
         return;
     }
     while (temp != NULL) {
-        cout << "  - " << temp->jugador->nombreUsuario
-             << " (Trofeos: " << temp->jugador->trofeos << ")" << endl;
+        cout << "  - " << temp->jugador->nombreUsuario << " (Trofeos: " << temp->jugador->trofeos << ")" << endl;
         temp = temp->proximo;
     }
 }
 
+/// @brief Obtiene las cartas legendarias
+/// @param cartas Puntero al inicio de la lista de cartas
 void consultaCartasLegendarias(Carta*& cartas) {
     cout << "\n=== Cartas Legendarias ===" << endl;
     bool encontrado = false;
@@ -286,9 +352,7 @@ void consultaCartasLegendarias(Carta*& cartas) {
     while (temp != NULL) {
         if (temp->rareza == "Legendaria") {
             encontrado = true;
-            cout << "  - " << temp->nombre
-                 << " | Elixir: " << temp->costoElixir
-                 << " | Tipo: " << temp->tipo << endl;
+            cout << "  - " << temp->nombre << " | Elixir: " << temp->costoElixir << " | Tipo: " << temp->tipo << endl;
         }
         temp = temp->proximo;
     }
@@ -296,6 +360,10 @@ void consultaCartasLegendarias(Carta*& cartas) {
         cout << "No hay cartas legendarias." << endl;
 }
 
+/// @brief Obtiene los mazos de un jugador específico
+/// @param mazos Puntero al inicio de la lista de mazos
+/// @param jugadores Puntero al inicio de la lista de jugadores
+/// @param idJugador ID del jugador
 void consultaMazosPorJugador(Mazo*& mazos, Jugador*& jugadores, int idJugador) {
     cout << "\n=== Mazos del jugador ID " << idJugador << " ===" << endl;
 
@@ -311,10 +379,7 @@ void consultaMazosPorJugador(Mazo*& mazos, Jugador*& jugadores, int idJugador) {
     while (temp != NULL) {
         if (temp->idJugador == idJugador) {
             encontrado = true;
-            cout << "  - Mazo #" << temp->idMazo
-                 << ": " << temp->nombreMazo
-                 << " (" << temp->tipoMazo << ")"
-                 << " | Elixir prom: " << calcularElixirPromedio(temp) << endl;
+            cout << "  - Mazo #" << temp->idMazo << ": " << temp->nombreMazo << " (" << temp->tipoMazo << ")" << " | Elixir prom: " << calcularElixirPromedio(temp) << endl;
         }
         temp = temp->proximo;
     }
@@ -322,34 +387,36 @@ void consultaMazosPorJugador(Mazo*& mazos, Jugador*& jugadores, int idJugador) {
         cout << "  Sin mazos registrados." << endl;
 }
 
-// Reportes
+/*
+Reportes
+*/
 
-void reporteListasPrincipales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores,
-                               Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
+/// @brief Genera un reporte detallado de las listas principales
+/// @param cartas 
+/// @param mazos 
+/// @param jugadores 
+/// @param clanes 
+/// @param arenas 
+/// @param batallas 
+void reporteListasPrincipales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
     cout << "\nLISTA DE CARTAS" << endl;
     Carta* c = cartas;
     while (c != NULL) {
-        cout << "[" << c->idCarta << "] " << c->nombre
-             << " | " << c->rareza << " | " << c->tipo
-             << " | Elixir: " << c->costoElixir << endl;
+        cout << "[" << c->idCarta << "] " << c->nombre << " | " << c->rareza << " | " << c->tipo << " | Elixir: " << c->costoElixir << endl;
         c = c->proximo;
     }
 
     cout << "\nLISTA DE MAZOS" << endl;
     Mazo* m = mazos;
     while (m != NULL) {
-        cout << "[" << m->idMazo << "] " << m->nombreMazo
-             << " | Tipo: " << m->tipoMazo
-             << " | Jugador ID: " << m->idJugador << endl;
+        cout << "[" << m->idMazo << "] " << m->nombreMazo << " | Tipo: " << m->tipoMazo << " | Jugador ID: " << m->idJugador << endl;
         m = m->proximo;
     }
 
     cout << "\nLISTA DE JUGADORES" << endl;
     Jugador* j = jugadores;
     while (j != NULL) {
-        cout << "[" << j->idJugador << "] " << j->nombreUsuario
-             << " | Trofeos: " << j->trofeos
-             << " | Nivel: " << j->nivelRey << endl;
+        cout << "[" << j->idJugador << "] " << j->nombreUsuario << " | Trofeos: " << j->trofeos << " | Nivel: " << j->nivelRey << endl;
         j = j->proximo;
     }
 
@@ -357,9 +424,7 @@ void reporteListasPrincipales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores,
     if (clanes != NULL) {
         Clan* cl = clanes;
         do {
-            cout << "[" << cl->idClan << "] " << cl->nombreClan
-                 << " | Region: " << cl->region
-                 << " | Puntaje: " << cl->puntajeClan << endl;
+            cout << "[" << cl->idClan << "] " << cl->nombreClan << " | Region: " << cl->region << " | Puntaje: " << cl->puntajeClan << endl;
             cl = cl->proximo;
         } while (cl != clanes);
     }
@@ -367,8 +432,7 @@ void reporteListasPrincipales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores,
     cout << "\nLISTA DE ARENAS" << endl;
     Arena* a = arenas;
     while (a != NULL) {
-        cout << "[" << a->idArena << "] " << a->nombreArena
-             << " | Trofeos: " << a->trofeosMin << " - " << a->trofeosMax << endl;
+        cout << "[" << a->idArena << "] " << a->nombreArena << " | Trofeos: " << a->trofeosMin << " - " << a->trofeosMax << endl;
         a = a->proximo;
     }
 
@@ -376,17 +440,17 @@ void reporteListasPrincipales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores,
     if (batallas != NULL) {
         Batalla* b = batallas;
         do {
-            cout << "[" << b->idBatalla << "] "
-                 << "J1 ID:" << b->idJugador1
-                 << " vs J2 ID:" << b->idJugador2
-                 << " | Ganador ID: " << b->ganador
-                 << " | Arena ID: " << b->idArena
-                 << " | Fecha: " << b->fecha << endl;
+            cout << "[" << b->idBatalla << "] " << "J1 ID:" << b->idJugador1 << " vs J2 ID:" << b->idJugador2 << " | Ganador ID: " << b->ganador << " | Arena ID: " << b->idArena << " | Fecha: " << b->fecha << endl;
             b = b->proximo;
         } while (b != batallas);
     }
 }
 
+/// @brief Genera un reporte detallado de los jugadores
+/// @param jugadores 
+/// @param arenas 
+/// @param clanes 
+/// @param mazos 
 void reporteDetalladoJugadores(Jugador*& jugadores, Arena*& arenas, Clan*& clanes, Mazo*& mazos) {
     cout << "\nREPORTE DETALLADO DE JUGADORES" << endl;
 
@@ -409,8 +473,7 @@ void reporteDetalladoJugadores(Jugador*& jugadores, Arena*& arenas, Clan*& clane
         } else {
             while (mj != NULL) {
                 Mazo* mp = mj->mazos;
-                cout << "  - " << mp->nombreMazo
-                     << " | Elixir prom: " << calcularElixirPromedio(mp) << endl;
+                cout << "  - " << mp->nombreMazo << " | Elixir prom: " << calcularElixirPromedio(mp) << endl;
                 mj = mj->proximo;
             }
         }
@@ -419,22 +482,20 @@ void reporteDetalladoJugadores(Jugador*& jugadores, Arena*& arenas, Clan*& clane
     }
 }
 
+/// @brief Genera un reporte detallado de los mazos con sus cartas
+/// @param mazos 
 void reporteMazosConCartas(Mazo*& mazos) {
     cout << "\nREPORTE DE MAZOS CON CARTAS" << endl;
 
     Mazo* m = mazos;
     while (m != NULL) {
-        cout << "\nMazo: " << m->nombreMazo << " (ID: " << m->idMazo << ")"
-             << " | Tipo: " << m->tipoMazo
-             << " | Jugador ID: " << m->idJugador << endl;
+        cout << "\nMazo: " << m->nombreMazo << " (ID: " << m->idMazo << ")" << " | Tipo: " << m->tipoMazo << " | Jugador ID: " << m->idJugador << endl;
         cout << "Cartas:" << endl;
 
         ListaCartas* lc = m->listaCartas;
         int i = 1;
         while (lc != NULL) {
-            cout << "  " << i++ << ". " << lc->carta->nombre
-                 << " | Elixir: " << lc->carta->costoElixir
-                 << " | " << lc->carta->rareza << endl;
+            cout << "  " << i++ << ". " << lc->carta->nombre << " | Elixir: " << lc->carta->costoElixir << " | " << lc->carta->rareza << endl;
             lc = lc->proximo;
         }
 
@@ -442,6 +503,8 @@ void reporteMazosConCartas(Mazo*& mazos) {
     }
 }
 
+/// @brief Genera un reporte detallado de los clanes con sus miembros
+/// @param clanes 
 void reporteClanesConMiembros(Clan*& clanes) {
     cout << "\nREPORTE DE CLANES CON MIEMBROS" << endl;
 
@@ -452,17 +515,14 @@ void reporteClanesConMiembros(Clan*& clanes) {
 
     Clan* cl = clanes;
     do {
-        cout << "\nClan: " << cl->nombreClan << " (ID: " << cl->idClan << ")"
-             << " | Region: " << cl->region
-             << " | Puntaje: " << cl->puntajeClan << endl;
+        cout << "\nClan: " << cl->nombreClan << " (ID: " << cl->idClan << ")" << " | Region: " << cl->region << " | Puntaje: " << cl->puntajeClan << endl;
 
         ListaJugadores* lj = cl->jugadores;
         if (lj == NULL) {
             cout << "  Sin miembros." << endl;
         } else {
             while (lj != NULL) {
-                cout << "  - " << lj->jugador->nombreUsuario
-                     << " (Trofeos: " << lj->jugador->trofeos << ")" << endl;
+                cout << "  - " << lj->jugador->nombreUsuario << " (Trofeos: " << lj->jugador->trofeos << ")" << endl;
                 lj = lj->proximo;
             }
         }
@@ -471,21 +531,21 @@ void reporteClanesConMiembros(Clan*& clanes) {
     } while (cl != clanes);
 }
 
+/// @brief Genera un reporte detallado de las arenas con sus jugadores
+/// @param arenas 
 void reporteArenasConJugadores(Arena*& arenas) {
     cout << "\nREPORTE DE ARENAS CON JUGADORES" << endl;
 
     Arena* a = arenas;
     while (a != NULL) {
-        cout << "\nArena: " << a->nombreArena << " (ID: " << a->idArena << ")"
-             << " | Trofeos: " << a->trofeosMin << " - " << a->trofeosMax << endl;
+        cout << "\nArena: " << a->nombreArena << " (ID: " << a->idArena << ")" << " | Trofeos: " << a->trofeosMin << " - " << a->trofeosMax << endl;
 
         MiembrosArena* ma = a->jugadores;
         if (ma == NULL) {
             cout << "  Sin jugadores." << endl;
         } else {
             while (ma != NULL) {
-                cout << "  - " << ma->jugador->nombreUsuario
-                     << " (Trofeos: " << ma->jugador->trofeos << ")" << endl;
+                cout << "  - " << ma->jugador->nombreUsuario << " (Trofeos: " << ma->jugador->trofeos << ")" << endl;
                 ma = ma->proximo;
             }
         }
@@ -494,6 +554,10 @@ void reporteArenasConJugadores(Arena*& arenas) {
     }
 }
 
+/// @brief Genera un reporte detallado de las batallas
+/// @param batallas 
+/// @param jugadores 
+/// @param mazos 
 void reporteBatallas(Batalla*& batallas, Jugador*& jugadores, Mazo*& mazos) {
     cout << "\nREPORTE DE BATALLAS" << endl;
 
@@ -505,19 +569,15 @@ void reporteBatallas(Batalla*& batallas, Jugador*& jugadores, Mazo*& mazos) {
     Batalla* b = batallas;
     do {
         cout << "\nBatalla #" << b->idBatalla << " | Fecha: " << b->fecha << endl;
-        cout << "  Jugador 1 : " << nombreJugador(jugadores, b->idJugador1)
-             << " | Mazo: " << nombreMazo(mazos, b->idMazo1)
-             << " | Coronas J1: " << b->coronasJ1 << endl;
-        cout << "  Jugador 2 : " << nombreJugador(jugadores, b->idJugador2)
-             << " | Mazo: " << nombreMazo(mazos, b->idMazo2)
-             << " | Coronas J2: " << b->coronasJ2 << endl;
-        cout << "  Ganador   : " << nombreJugador(jugadores, b->ganador)
-             << " | Arena ID: " << b->idArena
-             << " | Duracion: " << b->duracion << "s" << endl;
+        cout << "  Jugador 1 : " << nombreJugador(jugadores, b->idJugador1) << " | Mazo: " << nombreMazo(mazos, b->idMazo1) << " | Coronas J1: " << b->coronasJ1 << endl;
+        cout << "  Jugador 2 : " << nombreJugador(jugadores, b->idJugador2) << " | Mazo: " << nombreMazo(mazos, b->idMazo2) << " | Coronas J2: " << b->coronasJ2 << endl;
+        cout << "  Ganador   : " << nombreJugador(jugadores, b->ganador) << " | Arena ID: " << b->idArena << " | Duracion: " << b->duracion << "s" << endl;
         b = b->proximo;
     } while (b != batallas);
 }
 
+/// @brief Genera un reporte detallado de las cartas por costo de elixir
+/// @param cartas 
 void reporteCartasPorElixir(Carta*& cartas) {
     cout << "\nREPORTE DE CARTAS POR COSTO DE ELIXIR" << endl;
 
@@ -549,16 +609,14 @@ void reporteCartasPorElixir(Carta*& cartas) {
     }
 
     for (int i = 0; i < n; i++) {
-        cout << "Elixir " << arr[i]->costoElixir
-             << " | " << arr[i]->nombre
-             << " | " << arr[i]->rareza
-             << " | " << arr[i]->tipo << endl;
+        cout << "Elixir " << arr[i]->costoElixir << " | " << arr[i]->nombre << " | " << arr[i]->rareza << " | " << arr[i]->tipo << endl;
     }
 
     delete[] arr;
 }
 
-// La lista de jugadores ya está ordenada alfabéticamente al insertarse
+/// @brief Genera un reporte detallado de los jugadores en orden alfabético
+/// @param jugadores 
 void reporteJugadoresAlfabetico(Jugador*& jugadores) {
     cout << "\nREPORTE DE JUGADORES (ORDEN ALFABETICO)" << endl;
 
@@ -571,6 +629,9 @@ void reporteJugadoresAlfabetico(Jugador*& jugadores) {
     }
 }
 
+/// @brief Genera un reporte detallado de las batallas ganadas por jugador
+/// @param batallas 
+/// @param jugadores 
 void reporteBatallasPorJugador(Batalla*& batallas, Jugador*& jugadores) {
     cout << "\nREPORTE DE BATALLAS GANADAS POR JUGADOR" << endl;
 
@@ -582,11 +643,15 @@ void reporteBatallasPorJugador(Batalla*& batallas, Jugador*& jugadores) {
     }
 }
 
-// Cargar datos iniciales
-
-void cargarDatosIniciales(Carta*& cartas, Mazo*& mazos,
-                          Jugador*& jugadores, Jugador*& jugadoresTail,
-                          Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
+/// @brief Carga los datos iniciales para el sistema
+/// @param cartas 
+/// @param mazos 
+/// @param jugadores 
+/// @param jugadoresTail 
+/// @param clanes 
+/// @param arenas 
+/// @param batallas 
+void cargarDatosIniciales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugador*& jugadoresTail, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
 
     //Arenas
     agregarArena(arenas, 1,  "Plaza Limon",               0,   299);

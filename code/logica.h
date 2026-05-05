@@ -7,9 +7,7 @@
 using namespace std;
 
 //Cargar datos iniciales
-void cargarDatosIniciales(Carta*& cartas, Mazo*& mazos,
-                          Jugador*& jugadores, Jugador*& jugadoresTail,
-                          Clan*& clanes, Arena*& arenas, Batalla*& batallas);
+void cargarDatosIniciales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugador*& jugadoresTail, Clan*& clanes, Arena*& arenas, Batalla*& batallas);
 
 //Estadisticas
 int   calcularElixirTotal(Mazo*& mazo);
@@ -28,8 +26,7 @@ void     consultaCartasLegendarias(Carta*& cartas);
 void     consultaMazosPorJugador(Mazo*& mazos, Jugador*& jugadores, int idJugador);
 
 //Reportes
-void reporteListasPrincipales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores,
-                               Clan*& clanes, Arena*& arenas, Batalla*& batallas);
+void reporteListasPrincipales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Clan*& clanes, Arena*& arenas, Batalla*& batallas);
 void reporteDetalladoJugadores(Jugador*& jugadores, Arena*& arenas, Clan*& clanes, Mazo*& mazos);
 void reporteMazosConCartas(Mazo*& mazos);
 void reporteClanesConMiembros(Clan*& clanes);

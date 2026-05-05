@@ -13,7 +13,6 @@ int main() {
     Arena*   arenas   = NULL;
     Batalla* batallas = NULL;
  
-    cargarDatosIniciales(cartas, mazos, jugadores, jugadoresTail, clanes, arenas, batallas);
     menuPrincipal(cartas, mazos, jugadores, jugadoresTail, clanes, arenas, batallas);
  
     return 0;

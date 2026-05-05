@@ -4,6 +4,15 @@
 #include "menu.h"
 #include <iostream>
  
+/* INTEGRANTES: 
+
+DANIEL RAMOS GUERRERO
+JORGE DANIEL ULATE MORA
+
+FECHA DE INICIO: 14 DE ABRIL, 2026
+
+*/
+
 int main() {
     Carta*   cartas   = NULL;
     Mazo*    mazos    = NULL;

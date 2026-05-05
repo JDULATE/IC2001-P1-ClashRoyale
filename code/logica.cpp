@@ -324,8 +324,7 @@ void consultaMazosPorJugador(Mazo*& mazos, Jugador*& jugadores, int idJugador) {
 
 // Reportes
 
-void reporteListasPrincipales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores,
-                               Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
+void reporteListasPrincipales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
     cout << "\nLISTA DE CARTAS" << endl;
     Carta* c = cartas;
     while (c != NULL) {
@@ -584,9 +583,7 @@ void reporteBatallasPorJugador(Batalla*& batallas, Jugador*& jugadores) {
 
 // Cargar datos iniciales
 
-void cargarDatosIniciales(Carta*& cartas, Mazo*& mazos,
-                          Jugador*& jugadores, Jugador*& jugadoresTail,
-                          Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
+void cargarDatosIniciales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugador*& jugadoresTail, Clan*& clanes, Arena*& arenas, Batalla*& batallas) {
 
     //Arenas
     agregarArena(arenas, 1,  "Plaza Limon",               0,   299);

@@ -634,5 +634,5 @@ void menuPrincipal(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugador*& 
         }
     } while (op != 0);
 
-    cout << "Asi eh.\n";
+    cout << "Gracias profe favorita!.\n";
 }

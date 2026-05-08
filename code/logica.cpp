@@ -144,10 +144,30 @@ Carta* consultaCartaMasUtilizada(Mazo*& mazos, Carta*& cartas) {
     }
 
     if (masUsada != NULL) {
+        int empate = 0;
+        Carta* temp = cartas;
+        while (temp != NULL) {
+            if (contarUsosCarta(mazos, temp->idCarta) == maxUsos) {
+                empate++;
+            }
+            temp = temp->proximo;
+        }
+
         cout << "\n=== Carta mas utilizada ===" << endl;
-        cout << "Nombre  : " << masUsada->nombre << endl;
-        cout << "Rareza  : " << masUsada->rareza << endl;
-        cout << "Usos    : " << maxUsos << endl;
+        if (empate > 1) {
+            cout << "Empate entre " << empate << " cartas (" << maxUsos << " usos):" << endl;
+            temp = cartas;
+            while (temp != NULL) {
+                if (contarUsosCarta(mazos, temp->idCarta) == maxUsos) {
+                    cout << "  - " << temp->nombre << " (" << temp->rareza << ")" << endl;
+                }
+                temp = temp->proximo;
+            }
+        } else {
+            cout << "Nombre  : " << masUsada->nombre << endl;
+            cout << "Rareza  : " << masUsada->rareza << endl;
+            cout << "Usos    : " << maxUsos << endl;
+        }
     } else {
         cout << "No hay cartas registradas." << endl;
     }
@@ -167,9 +187,29 @@ Jugador* consultaJugadorMasTrofeos(Jugador*& jugadores) {
     }
 
     if (mejor != NULL) {
+        int empate = 0;
+        temp = jugadores;
+        while (temp != NULL) {
+            if (temp->trofeos == mejor->trofeos) {
+                empate++;
+            }
+            temp = temp->proximo;
+        }
+
         cout << "\n=== Jugador con mas trofeos ===" << endl;
-        cout << "Nombre  : " << mejor->nombreUsuario << endl;
-        cout << "Trofeos : " << mejor->trofeos << endl;
+        if (empate > 1) {
+            cout << "Empate entre " << empate << " jugadores (" << mejor->trofeos << " trofeos):" << endl;
+            temp = jugadores;
+            while (temp != NULL) {
+                if (temp->trofeos == mejor->trofeos) {
+                    cout << "  - " << temp->nombreUsuario << endl;
+                }
+                temp = temp->proximo;
+            }
+        } else {
+            cout << "Nombre  : " << mejor->nombreUsuario << endl;
+            cout << "Trofeos : " << mejor->trofeos << endl;
+        }
     } else {
         cout << "No hay jugadores registrados." << endl;
     }
@@ -199,9 +239,29 @@ Clan* consultaClanMasMiembros(Clan*& clanes) {
     } while (temp != clanes);
 
     if (mejor != NULL) {
+        int empate = 0;
+        Clan* temp2 = clanes;
+        do {
+            if (contarMiembrosClan(temp2) == maxMiembros) {
+                empate++;
+            }
+            temp2 = temp2->proximo;
+        } while (temp2 != clanes);
+
         cout << "\n=== Clan con mas miembros ===" << endl;
-        cout << "Nombre   : " << mejor->nombreClan << endl;
-        cout << "Miembros : " << maxMiembros << endl;
+        if (empate > 1) {
+            cout << "Empate entre " << empate << " clanes (" << maxMiembros << " miembros):" << endl;
+            temp2 = clanes;
+            do {
+                if (contarMiembrosClan(temp2) == maxMiembros) {
+                    cout << "  - " << temp2->nombreClan << endl;
+                }
+                temp2 = temp2->proximo;
+            } while (temp2 != clanes);
+        } else {
+            cout << "Nombre   : " << mejor->nombreClan << endl;
+            cout << "Miembros : " << maxMiembros << endl;
+        }
     }
     return mejor;
 }
@@ -251,9 +311,29 @@ Arena* consultaArenaMasJugadores(Arena*& arenas) {
     }
 
     if (mejor != NULL) {
+        int empate = 0;
+        Arena* temp2 = arenas;
+        while (temp2 != NULL) {
+            if (contarJugadoresArena(temp2) == maxJugadores) {
+                empate++;
+            }
+            temp2 = temp2->proximo;
+        }
+
         cout << "\n=== Arena con mas jugadores ===" << endl;
-        cout << "Nombre    : " << mejor->nombreArena << endl;
-        cout << "Jugadores : " << maxJugadores << endl;
+        if (empate > 1) {
+            cout << "Empate entre " << empate << " arenas (" << maxJugadores << " jugadores):" << endl;
+            temp2 = arenas;
+            while (temp2 != NULL) {
+                if (contarJugadoresArena(temp2) == maxJugadores) {
+                    cout << "  - " << temp2->nombreArena << endl;
+                }
+                temp2 = temp2->proximo;
+            }
+        } else {
+            cout << "Nombre    : " << mejor->nombreArena << endl;
+            cout << "Jugadores : " << maxJugadores << endl;
+        }
     } else {
         cout << "No hay arenas registradas." << endl;
     }
@@ -279,9 +359,29 @@ Jugador* consultaJugadorMasBatallas(Batalla*& batallas, Jugador*& jugadores) {
     }
 
     if (mejor != NULL) {
+        int empate = 0;
+        Jugador* temp2 = jugadores;
+        while (temp2 != NULL) {
+            if (contarVictorias(batallas, temp2->idJugador) == maxVictorias) {
+                empate++;
+            }
+            temp2 = temp2->proximo;
+        }
+
         cout << "\n=== Jugador con mas batallas ganadas ===" << endl;
-        cout << "Nombre    : " << mejor->nombreUsuario << endl;
-        cout << "Victorias : " << maxVictorias << endl;
+        if (empate > 1) {
+            cout << "Empate entre " << empate << " jugadores (" << maxVictorias << " victorias):" << endl;
+            temp2 = jugadores;
+            while (temp2 != NULL) {
+                if (contarVictorias(batallas, temp2->idJugador) == maxVictorias) {
+                    cout << "  - " << temp2->nombreUsuario << endl;
+                }
+                temp2 = temp2->proximo;
+            }
+        } else {
+            cout << "Nombre    : " << mejor->nombreUsuario << endl;
+            cout << "Victorias : " << maxVictorias << endl;
+        }
     } else {
         cout << "No hay jugadores registrados." << endl;
     }
@@ -350,7 +450,7 @@ void consultaCartasLegendarias(Carta*& cartas) {
     bool encontrado = false;
     Carta* temp = cartas;
     while (temp != NULL) {
-        if (temp->rareza == "Legendaria") {
+        if (temp->rareza == "Legendaria" || temp->rareza == "legendaria") {
             encontrado = true;
             cout << "  - " << temp->nombre << " | Elixir: " << temp->costoElixir << " | Tipo: " << temp->tipo << endl;
         }

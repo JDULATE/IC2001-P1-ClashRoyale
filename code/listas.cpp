@@ -1323,6 +1323,10 @@ bool verificarDatosBatalla(Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, in
         return false;
     }
 
+    if (idJugador1 == idJugador2){
+        return false;
+    }
+
     // verificar que el ganador sea uno de los dos jugadores
     if (ganador != idJugador1 && ganador != idJugador2){
         return false;
@@ -1340,6 +1344,10 @@ bool verificarDatosBatalla(Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, in
     if (m1 == NULL || m2 == NULL){
         return false;
     }
+
+    if (m1->idMazo == m2->idMazo){
+        return false;
+    }
     
     // verificar que los mazos pertenecen a los jugadores correctos
     if (m1->idJugador != idJugador1 || m2->idJugador != idJugador2){
@@ -1355,6 +1363,11 @@ bool verificarDatosBatalla(Jugador*& jugadores, Mazo*& mazos, Arena*& arenas, in
     Arena* arena = buscarArena(arenas, idArena);
     
     if (arena == NULL){
+        return false;
+    }
+
+    // verificar que trofeos de los jugadores cumplen con los requisitos de la arena
+    if (j1->trofeos < arena->trofeosMin || j1->trofeos > arena->trofeosMax || j2->trofeos < arena->trofeosMin || j2->trofeos > arena->trofeosMax){
         return false;
     }
     

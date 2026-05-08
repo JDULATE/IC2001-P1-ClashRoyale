@@ -642,6 +642,7 @@ void menuPrincipal(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jugador*& 
     bool datosQuemados = false;
     do {
         cout << "\n=== Clash Royale ===\n";
+        cout << "Para registrar una nueva batalla: Mantenimiento > Batallas > Registrar.\n";
         cout << "1. Mantenimiento\n";
         cout << "2. Consultas\n";
         cout << "3. Reportes\n";

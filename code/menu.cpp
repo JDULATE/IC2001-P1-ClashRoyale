@@ -33,6 +33,11 @@ int leerOpcion(int min, int max) {
     }
 }
 
+void avisoIds() {
+    cout << "\nNota: todos los IDs deben ser numeros positivos y deben existir.\n"
+         << "No referenciar clanes, arenas, jugadores, mazos o cartas que no existan.\n";
+}
+
 //submenu del mantenimiento siguiendo CRUD
 void menuCartas(Carta*& cartas) {
     int op;
@@ -46,6 +51,7 @@ void menuCartas(Carta*& cartas) {
         op = leerOpcion(0, 4);
 
         if (op == 1) {
+            avisoIds();
             int id, elixir, danno, vida;
             string nombre, rareza, tipo;
             cout << "ID: ";       cin >> id;        limpiarBuffer();
@@ -61,6 +67,7 @@ void menuCartas(Carta*& cartas) {
                 cout << "Error: ID ya existe.\n";
 
         } else if (op == 2) {
+            avisoIds();
             int id, elixir, danno, vida;
             string nombre, rareza, tipo;
             cout << "ID: ";           cin >> id;    limpiarBuffer();
@@ -76,6 +83,7 @@ void menuCartas(Carta*& cartas) {
                 cout << "Carta no encontrada.\n";
 
         } else if (op == 3) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             if (eliminarCarta(cartas, id))
@@ -84,6 +92,7 @@ void menuCartas(Carta*& cartas) {
                 cout << "Carta no encontrada.\n";
 
         } else if (op == 4) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             Carta* c = buscarCarta(cartas, id);
@@ -116,6 +125,7 @@ void menuMazos(Mazo*& mazos, Jugador*& jugadores, Carta*& cartas) {
         op = leerOpcion(0, 6);
 
         if (op == 1) {
+            avisoIds();
             int idMazo, idJugador;
             string nombre, tipo;
             cout << "ID mazo: ";    cin >> idMazo;    limpiarBuffer();
@@ -131,6 +141,7 @@ void menuMazos(Mazo*& mazos, Jugador*& jugadores, Carta*& cartas) {
                 cout << "Error: ID ya existe o mazo lleno.\n";
 
         } else if (op == 2) {
+            avisoIds();
             int idMazo, idJugador;
             string nombre, tipo;
             cout << "ID mazo: ";    cin >> idMazo;    limpiarBuffer();
@@ -143,6 +154,7 @@ void menuMazos(Mazo*& mazos, Jugador*& jugadores, Carta*& cartas) {
                 cout << "Mazo no encontrado.\n";
 
         } else if (op == 3) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             if (eliminarMazo(mazos, jugadores, id))
@@ -151,6 +163,7 @@ void menuMazos(Mazo*& mazos, Jugador*& jugadores, Carta*& cartas) {
                 cout << "Mazo no encontrado.\n";
 
         } else if (op == 4) {
+            avisoIds();
             int idMazo, idCarta;
             cout << "ID mazo: ";  cin >> idMazo;  limpiarBuffer();
             cout << "ID carta: "; cin >> idCarta; limpiarBuffer();
@@ -164,6 +177,7 @@ void menuMazos(Mazo*& mazos, Jugador*& jugadores, Carta*& cartas) {
                 cout << "Error: mazo lleno o carta repetida.\n";
 
         } else if (op == 5) {
+            avisoIds();
             int idMazo, idCarta;
             cout << "ID mazo: ";  cin >> idMazo;  limpiarBuffer();
             cout << "ID carta: "; cin >> idCarta; limpiarBuffer();
@@ -177,6 +191,7 @@ void menuMazos(Mazo*& mazos, Jugador*& jugadores, Carta*& cartas) {
                 cout << "Carta no estaba en ese mazo.\n";
 
         } else if (op == 6) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             Mazo* m = buscarMazo(mazos, id);
@@ -207,6 +222,7 @@ void menuJugadores(Jugador*& jugadores, Jugador*& jugadoresTail, Arena*& arenas,
         op = leerOpcion(0, 4);
 
         if (op == 1) {
+            avisoIds();
             int id, nivel, trofeos, idArena, idClan;
             string nombre;
             cout << "ID: ";       cin >> id;      limpiarBuffer();
@@ -222,6 +238,7 @@ void menuJugadores(Jugador*& jugadores, Jugador*& jugadoresTail, Arena*& arenas,
             }
 
         } else if (op == 2) {
+            avisoIds();
             int id, nivel, trofeos;
             string nombre;
             cout << "ID: ";       cin >> id;      limpiarBuffer();
@@ -234,6 +251,7 @@ void menuJugadores(Jugador*& jugadores, Jugador*& jugadoresTail, Arena*& arenas,
                 cout << "Jugador no encontrado.\n";
 
         } else if (op == 3) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             if (eliminarJugador(jugadores, jugadoresTail, id))
@@ -242,6 +260,7 @@ void menuJugadores(Jugador*& jugadores, Jugador*& jugadoresTail, Arena*& arenas,
                 cout << "Jugador no encontrado.\n";
 
         } else if (op == 4) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             Jugador* j = buscarJugador(jugadores, id);
@@ -275,6 +294,7 @@ void menuClanes(Clan*& clanes, Jugador*& jugadores) {
         op = leerOpcion(0, 6);
 
         if (op == 1) {
+            avisoIds();
             int id, miembros, puntaje;
             string nombre, region;
             cout << "ID: ";       cin >> id;       limpiarBuffer();
@@ -288,6 +308,7 @@ void menuClanes(Clan*& clanes, Jugador*& jugadores) {
                 cout << "Error: ID ya existe.\n";
 
         } else if (op == 2) {
+            avisoIds();
             int id, miembros, puntaje;
             string nombre, region;
             cout << "ID: ";       cin >> id;       limpiarBuffer();
@@ -301,6 +322,7 @@ void menuClanes(Clan*& clanes, Jugador*& jugadores) {
                 cout << "Clan no encontrado.\n";
 
         } else if (op == 3) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             if (eliminarClan(clanes, id))
@@ -309,6 +331,7 @@ void menuClanes(Clan*& clanes, Jugador*& jugadores) {
                 cout << "Clan no encontrado.\n";
 
         } else if (op == 4) {
+            avisoIds();
             int idClan, idJugador;
             cout << "ID clan: ";    cin >> idClan;    limpiarBuffer();
             cout << "ID jugador: "; cin >> idJugador; limpiarBuffer();
@@ -322,6 +345,7 @@ void menuClanes(Clan*& clanes, Jugador*& jugadores) {
                 cout << "El jugador ya esta en ese clan.\n";
 
         } else if (op == 5) {
+            avisoIds();
             int idClan, idJugador;
             cout << "ID clan: ";    cin >> idClan;    limpiarBuffer();
             cout << "ID jugador: "; cin >> idJugador; limpiarBuffer();
@@ -335,6 +359,7 @@ void menuClanes(Clan*& clanes, Jugador*& jugadores) {
                 cout << "Jugador no estaba en ese clan.\n";
 
         } else if (op == 6) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             Clan* c = buscarClan(clanes, id);
@@ -366,6 +391,7 @@ void menuArenas(Arena*& arenas, Jugador*& jugadores) {
         op = leerOpcion(0, 6);
 
         if (op == 1) {
+            avisoIds();
             int id, tmin, tmax;
             string nombre;
             cout << "ID: ";          cin >> id;   limpiarBuffer();
@@ -378,6 +404,7 @@ void menuArenas(Arena*& arenas, Jugador*& jugadores) {
                 cout << "Error: ID ya existe.\n";
 
         } else if (op == 2) {
+            avisoIds();
             int id, tmin, tmax;
             string nombre;
             cout << "ID: ";          cin >> id;   limpiarBuffer();
@@ -390,6 +417,7 @@ void menuArenas(Arena*& arenas, Jugador*& jugadores) {
                 cout << "Arena no encontrada.\n";
 
         } else if (op == 3) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             if (eliminarArena(arenas, id))
@@ -398,6 +426,7 @@ void menuArenas(Arena*& arenas, Jugador*& jugadores) {
                 cout << "Arena no encontrada.\n";
 
         } else if (op == 4) {
+            avisoIds();
             int idArena, idJugador;
             cout << "ID arena: ";   cin >> idArena;   limpiarBuffer();
             cout << "ID jugador: "; cin >> idJugador; limpiarBuffer();
@@ -411,6 +440,7 @@ void menuArenas(Arena*& arenas, Jugador*& jugadores) {
                 cout << "No se pudo agregar.\n";
 
         } else if (op == 5) {
+            avisoIds();
             int idArena, idJugador;
             cout << "ID arena: ";   cin >> idArena;   limpiarBuffer();
             cout << "ID jugador: "; cin >> idJugador; limpiarBuffer();
@@ -424,6 +454,7 @@ void menuArenas(Arena*& arenas, Jugador*& jugadores) {
                 cout << "Jugador no estaba en esa arena.\n";
 
         } else if (op == 6) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             Arena* a = buscarArena(arenas, id);
@@ -453,6 +484,7 @@ void menuBatallas(Batalla*& batallas, Jugador*& jugadores, Mazo*& mazos, Arena*&
         op = leerOpcion(0, 4);
 
         if (op == 1 || op == 2) {
+            avisoIds();
             int id, j1, j2, m1, m2, ganador, duracion, idArena;
             string fecha;
             cout << "ID batalla: ";  cin >> id;       limpiarBuffer();
@@ -477,6 +509,7 @@ void menuBatallas(Batalla*& batallas, Jugador*& jugadores, Mazo*& mazos, Arena*&
                 cout << "Error: verifica los IDs.\n";
 
         } else if (op == 3) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             if (eliminarBatalla(batallas, id))
@@ -485,6 +518,7 @@ void menuBatallas(Batalla*& batallas, Jugador*& jugadores, Mazo*& mazos, Arena*&
                 cout << "Batalla no encontrada.\n";
 
         } else if (op == 4) {
+            avisoIds();
             int id;
             cout << "ID: "; cin >> id; limpiarBuffer();
             Batalla* b = buscarBatalla(batallas, id);
@@ -551,15 +585,18 @@ void menuConsultas(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Clan*& cla
         else if (op == 5) consultaArenaMasJugadores(arenas);
         else if (op == 6) consultaJugadorMasBatallas(batallas, jugadores);
         else if (op == 7) {
+            avisoIds();
             int id; cout << "ID arena: ";   cin >> id; limpiarBuffer();
             consultaBatallasPorArena(batallas, jugadores, mazos, id);
         }
         else if (op == 8) {
+            avisoIds();
             int id; cout << "ID clan: ";    cin >> id; limpiarBuffer();
             consultaJugadoresPorClan(clanes, id);
         }
         else if (op == 9) consultaCartasLegendarias(cartas);
         else if (op == 10) {
+            avisoIds();
             int id; cout << "ID jugador: "; cin >> id; limpiarBuffer();
             consultaMazosPorJugador(mazos, jugadores, id);
         }

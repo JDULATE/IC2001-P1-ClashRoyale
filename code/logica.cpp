@@ -706,18 +706,18 @@ void cargarDatosIniciales(Carta*& cartas, Mazo*& mazos, Jugador*& jugadores, Jug
     agregarCarta(cartas, 24, "Mago de Hielo",          "Legendaria", "Tropa",    3,  80,  640);
 
     //Jugadores
-    agregarJugador(jugadores, jugadoresTail,  1, "Laura_Fernandez",  13, 4200, 0, 0);
-    agregarJugador(jugadores, jugadoresTail,  2, "Rodrigo_Chaves",   11, 1500, 0, 0);
-    agregarJugador(jugadores, jugadoresTail,  3, "JDULATE",          12, 2300, 0, 0);
-    agregarJugador(jugadores, jugadoresTail,  4, "rgsdan",           10,  950, 0, 0);
-    agregarJugador(jugadores, jugadoresTail,  5, "Tfue",              9,  450, 0, 0);
-    agregarJugador(jugadores, jugadoresTail,  6, "SurgicalGoblin",   14, 4300, 0, 0);
-    agregarJugador(jugadores, jugadoresTail,  7, "TheGrefg",         11, 2280, 0, 0);
-    agregarJugador(jugadores, jugadoresTail,  8, "CR7",              12, 3150, 0, 0);
-    agregarJugador(jugadores, jugadoresTail,  9, "Messi",            10,  980, 0, 0);
-    agregarJugador(jugadores, jugadoresTail, 10, "QWERTYNSON",       13, 4250, 0, 0);
-    agregarJugador(jugadores, jugadoresTail, 11, "LaCabra7",          8,  460, 0, 0);
-    agregarJugador(jugadores, jugadoresTail, 12, "Ronaldo_Cisneros", 11, 1520, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas,  1, "Laura_Fernandez",  13, 4200, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas,  2, "Rodrigo_Chaves",   11, 1500, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas,  3, "JDULATE",          12, 2300, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas,  4, "rgsdan",           10,  950, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas,  5, "Tfue",              9,  450, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas,  6, "SurgicalGoblin",   14, 4300, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas,  7, "TheGrefg",         11, 2280, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas,  8, "CR7",              12, 3150, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas,  9, "Messi",            10,  980, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas, 10, "QWERTYNSON",       13, 4250, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas, 11, "LaCabra7",          8,  460, 0, 0);
+    agregarJugador(jugadores, jugadoresTail, clanes, arenas, 12, "Ronaldo_Cisneros", 11, 1520, 0, 0);
 
     //Asignar jugadores a arenas y clanes
     for (int i = 1; i <= 12; i++) {

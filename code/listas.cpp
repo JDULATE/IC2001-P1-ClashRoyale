@@ -565,6 +565,8 @@ Jugador* buscarJugador(Jugador*& head, int idJugador){
 /// @brief Agrega un jugador a la lista (doblemente enlazada, ordenada por nombre)
 /// @param head Puntero al inicio de la lista
 /// @param tail Puntero al final de la lista
+/// @param clanes Puntero al inicio de la lista de clanes
+/// @param arenas Puntero al inicio de la lista de arenas
 /// @param idJugador ID del nuevo jugador
 /// @param nombreUsuario Nombre de usuario del jugador
 /// @param nivelRey Nivel del rey del jugador
@@ -572,11 +574,31 @@ Jugador* buscarJugador(Jugador*& head, int idJugador){
 /// @param idArena ID de la arena del jugador
 /// @param idClan ID del clan del jugador
 /// @return true si se agrega correctamente, false si hay un error (ID no único o datos inválidos)
-bool agregarJugador(Jugador*& head, Jugador*& tail, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
+bool agregarJugador(Jugador*& head, Jugador*& tail, Clan*& clanes, Arena*& arenas, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
 
     // check if data is valid
     if (idJugador < 0 || nombreUsuario == "" || nivelRey < 0 || trofeos < 0 || idArena < 0 || idClan < 0){
         return false;
+    }
+
+    Clan* clan = NULL;
+    if (idClan > 0){
+        clan = buscarClan(clanes, idClan);
+        if (clan == NULL){
+            return false;
+        }
+    }
+
+    Arena* arena = NULL;
+    if (idArena > 0){
+        arena = buscarArena(arenas, idArena);
+        if (arena == NULL){
+            return false;
+        }
+
+        if (trofeos < arena->trofeosMin || trofeos > arena->trofeosMax){
+            return false;
+        }
     }
 
     // check if ID is unique
@@ -585,43 +607,45 @@ bool agregarJugador(Jugador*& head, Jugador*& tail, int idJugador, string nombre
     }
 
     // create new player
-    Jugador* newPlayer = new Jugador(idJugador, nombreUsuario, nivelRey, trofeos, idArena, idClan);
+    Jugador* newPlayer = new Jugador(idJugador, nombreUsuario, nivelRey, trofeos, 0, 0);
 
     // if empty
     if (head == NULL){
         head = newPlayer;
         tail = newPlayer;
-        return true;
-    }
-
-    // if not empty
-
-    // check if we have to insert at the head
-    if (nombreUsuario < head->nombreUsuario){
+    } else if (nombreUsuario < head->nombreUsuario) {
+        // insert at the head
         newPlayer->proximo = head;
         head->anterior = newPlayer;
         head = newPlayer;
-        return true;
-    }
-
-    // if not, find the spot
-    Jugador* temp = head;
-
-    while (temp->proximo != NULL && nombreUsuario > temp->proximo->nombreUsuario){
-        temp = temp->proximo;
-    }
-
-    // insert at the end or in the middle
-    newPlayer->proximo = temp->proximo;
-    newPlayer->anterior = temp;
-
-    if (temp->proximo != NULL){
-        temp->proximo->anterior = newPlayer;
     } else {
-        tail = newPlayer;
+        // insert at the end or in the middle
+        Jugador* temp = head;
+
+        while (temp->proximo != NULL && nombreUsuario > temp->proximo->nombreUsuario){
+            temp = temp->proximo;
+        }
+
+        newPlayer->proximo = temp->proximo;
+        newPlayer->anterior = temp;
+
+        if (temp->proximo != NULL){
+            temp->proximo->anterior = newPlayer;
+        } else {
+            tail = newPlayer;
+        }
+
+        temp->proximo = newPlayer;
     }
 
-    temp->proximo = newPlayer;
+    if (clan != NULL){
+        agregarJugadorAClan(clan, newPlayer);
+    }
+
+    if (arena != NULL){
+        agregarJugadorAArena(arena, newPlayer);
+    }
+
     return true;
 }
 
@@ -631,13 +655,11 @@ bool agregarJugador(Jugador*& head, Jugador*& tail, int idJugador, string nombre
 /// @param nombreUsuario Nuevo nombre de usuario
 /// @param nivelRey Nuevo nivel del rey
 /// @param trofeos Nuevos trofeos
-/// @param idArena Nuevo ID de arena
-/// @param idClan Nuevo ID de clan
 /// @return true si se modifica correctamente, false si hay un error (jugador no encontrado o datos inválidos)
-bool modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan){
+bool modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos){
 
     // check if data is valid
-    if (idJugador < 0 || nombreUsuario == "" || nivelRey < 0 || trofeos < 0 || idArena < 0 || idClan < 0){
+    if (idJugador < 0 || nombreUsuario == "" || nivelRey < 0 || trofeos < 0){
         return false;
     }
 
@@ -658,8 +680,6 @@ bool modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int n
     jugador->nombreUsuario = nombreUsuario;
     jugador->nivelRey = nivelRey;
     jugador->trofeos = trofeos;
-    jugador->idArena = idArena;
-    jugador->idClan = idClan;
 
     return true;
 }

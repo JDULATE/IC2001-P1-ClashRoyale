@@ -215,27 +215,20 @@ void menuJugadores(Jugador*& jugadores, Jugador*& jugadoresTail, Arena*& arenas,
             cout << "Trofeos: ";  cin >> trofeos;
             cout << "ID arena: "; cin >> idArena;
             cout << "ID clan: ";  cin >> idClan;  limpiarBuffer();
-            if (agregarJugador(jugadores, jugadoresTail, id, nombre, nivel, trofeos, idArena, idClan)) {
-                Jugador* j = buscarJugador(jugadores, id);
-                Arena*   a = buscarArena(arenas, idArena);
-                Clan*    c = buscarClan(clanes, idClan);
-                if (a) agregarJugadorAArena(a, j);
-                if (c) agregarJugadorAClan(c, j);
+            if (agregarJugador(jugadores, jugadoresTail, clanes, arenas, id, nombre, nivel, trofeos, idArena, idClan)) {
                 cout << "Jugador agregado.\n";
             } else {
                 cout << "Error: ID ya existe.\n";
             }
 
         } else if (op == 2) {
-            int id, nivel, trofeos, idArena, idClan;
+            int id, nivel, trofeos;
             string nombre;
             cout << "ID: ";       cin >> id;      limpiarBuffer();
             cout << "Nombre: ";   getline(cin, nombre);
             cout << "Nivel: ";    cin >> nivel;
-            cout << "Trofeos: ";  cin >> trofeos;
-            cout << "ID arena: "; cin >> idArena;
-            cout << "ID clan: ";  cin >> idClan;  limpiarBuffer();
-            if (modificarJugador(jugadores, id, nombre, nivel, trofeos, idArena, idClan))
+            cout << "Trofeos: ";  cin >> trofeos; limpiarBuffer();
+            if (modificarJugador(jugadores, id, nombre, nivel, trofeos))
                 cout << "Jugador modificado.\n";
             else
                 cout << "Jugador no encontrado.\n";

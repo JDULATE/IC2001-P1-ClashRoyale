@@ -45,9 +45,9 @@ FUNCIONES DE JUGADORES
 */
 
 // CRUD - Jugadores (lista doblemente enlazada ordenada)
-bool agregarJugador(Jugador*& head, Jugador*& tail,  int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
+bool agregarJugador(Jugador*& head, Jugador*& tail, Clan*& clanes, Arena*& arenas, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
 Jugador* buscarJugador(Jugador*& head, int idJugador);
-bool modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos, int idArena, int idClan);
+bool modificarJugador(Jugador*& head, int idJugador, string nombreUsuario, int nivelRey, int trofeos);
 bool eliminarJugador(Jugador*& head, Jugador*& tail, int idJugador);
 
 /* 

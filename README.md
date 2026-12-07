@@ -13,8 +13,3 @@ Primer proyecto para curso de **Estructuras de datos (IC2001)**, el cual consist
 
 ![diagrama](assets/diagrama_de_estructuras.png)
 
-### Documentación
-
-La documentación se puede acceder por medio del siguiente link.
-
-[Documentación](https://docs.google.com/document/d/16n_A5QEetKgHgrPzUrEj4FWm-sZ8WbwKhDDuAeDovpQ/edit?usp=sharing)
